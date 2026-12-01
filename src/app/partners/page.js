@@ -70,8 +70,10 @@ export default function PartnersPage() {
         <article className="glass rounded-[1.6rem] p-8">
           <h2 className="display text-3xl text-white">Where we are</h2>
           <p className="mt-4 text-muted">
-            We work from Lahore, Pakistan (UTC+5). That is 3 hours behind Singapore and Kuala Lumpur, and 5 to
-            6 hours behind Sydney and Melbourne. We have no local office. Meetings fit the start of your day.
+            We work from Lahore, Pakistan (UTC+5). That is 3 hours behind Singapore and Kuala Lumpur, 5 hours
+            behind Brisbane, and 6 hours behind Sydney and Melbourne. We have no local office. Our working day is
+            about 9 am to 6 pm Lahore time, so we overlap with your afternoon in Singapore and Malaysia, and your
+            late afternoon in Australia.
           </p>
         </article>
         <article className="glass rounded-[1.6rem] p-8">
