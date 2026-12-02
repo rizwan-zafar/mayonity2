@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 
 export function Footer({ settings, socials, services, locations = [] }) {
   const year = new Date().getFullYear();
@@ -57,6 +58,13 @@ export function Footer({ settings, socials, services, locations = [] }) {
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-muted">Resources</p>
           <ul className="grid gap-2 text-sm text-muted">
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
+            {COST_GUIDE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li><Link href="/website-cost-calculator" className="hover:text-white">Website cost calculator</Link></li>
             <li><Link href="/partners" className="hover:text-white">For agencies</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio</Link></li>

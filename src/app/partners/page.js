@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Development partner for agencies in Singapore, Malaysia and Australia",
+  title: "Development Partner for Agencies in SG, MY and AU",
   description:
     "A remote development team in Lahore for small agencies and consultants. Websites and web apps built to your brief, from USD 1,000. Start with one small project.",
   canonical: "/partners",

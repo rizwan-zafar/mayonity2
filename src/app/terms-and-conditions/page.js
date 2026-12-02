@@ -1,10 +1,12 @@
 import { PageHero } from "@/components/ui/Section";
+import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export const metadata = {
+export const metadata = buildStaticPageMetadata({
   title: "Terms & Conditions",
-  description: "Terms of use for the Mayonity website and inquiries.",
-  alternates: { canonical: "/terms-and-conditions" },
-};
+  description:
+    "Rules for using the Mayonity website and sending project inquiries. Covers site use, when a quote becomes an agreement, intellectual property and limitations.",
+  canonical: "/terms-and-conditions",
+});
 
 export default function TermsPage() {
   return (

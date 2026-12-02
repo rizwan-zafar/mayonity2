@@ -52,10 +52,13 @@ async function main() {
 
   const socials = [
     { platform: "LinkedIn", url: "https://www.linkedin.com/company/mayonity", sortOrder: 1 },
-    { platform: "Facebook", url: "https://www.facebook.com/mayonity", sortOrder: 2 },
-    { platform: "Instagram", url: "https://www.instagram.com/mayonity", sortOrder: 3 },
-    { platform: "X", url: "https://x.com/mayonity", sortOrder: 4 },
-    { platform: "GitHub", url: "https://github.com/mayonity", sortOrder: 5 },
+    { platform: "GoodFirms", url: "https://www.goodfirms.co/company/mayonity", sortOrder: 2 },
+    { platform: "Sortlist", url: "https://www.sortlist.com/agency/mayonity", sortOrder: 3 },
+    { platform: "Crunchbase", url: "https://www.crunchbase.com/organization/mayonity", sortOrder: 4 },
+    { platform: "Facebook", url: "https://www.facebook.com/mayonity", sortOrder: 5 },
+    { platform: "Instagram", url: "https://www.instagram.com/mayonity", sortOrder: 6 },
+    { platform: "X", url: "https://x.com/mayonity", sortOrder: 7 },
+    { platform: "GitHub", url: "https://github.com/mayonity", sortOrder: 8 },
   ];
 
   await prisma.socialLink.deleteMany();

@@ -17,6 +17,7 @@ import {
 } from "@/lib/seo";
 import { CtaBand } from "@/components/ui/Section";
 import { parseJson, splitParagraphs } from "@/lib/utils";
+import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -187,6 +188,13 @@ export default async function LocationPage({ params }) {
       {faqs.length ? (
         <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
           <h2 className="display text-4xl">Frequently asked questions</h2>
+          {location.slug === "singapore" ? (
+            <p className="mt-6 text-sm text-muted">
+              <Link href={COST_GUIDE_LINKS[0].href} className="text-accent hover:text-white">
+                {COST_GUIDE_LINKS[0].label}
+              </Link>
+            </p>
+          ) : null}
           <div className="mt-8 grid gap-4">
             {faqs.map((item) => (
               <article key={item.question} className="glass rounded-[1.4rem] p-6">

@@ -2,12 +2,14 @@ import { PageHero } from "@/components/ui/Section";
 import { TeamGrid } from "@/components/home/TeamPreview";
 import { getActiveTeam } from "@/lib/data";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export const metadata = {
-  title: "Team",
-  description: "Meet the Mayonity team — designers, engineers and strategists building what comes next.",
-  alternates: { canonical: "/team" },
-};
+export const metadata = buildStaticPageMetadata({
+  title: "Our Team of Designers and Developers",
+  description:
+    "Meet the designers, engineers and delivery lead behind Mayonity. A small remote team that builds websites, apps and online stores for startups and small businesses.",
+  canonical: "/team",
+});
 
 export default async function TeamPage() {
   const team = await getActiveTeam();

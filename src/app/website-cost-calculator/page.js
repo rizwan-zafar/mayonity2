@@ -4,7 +4,7 @@ import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Website Cost Calculator for Singapore, Malaysia and Australia (2026)",
+  title: "Website Cost Calculator: Singapore, Malaysia, Australia",
   description:
     "Estimate website costs for Singapore, Malaysia and Australia. Typical ranges by site type, pages and features. Not a formal quote.",
   canonical: "/website-cost-calculator",

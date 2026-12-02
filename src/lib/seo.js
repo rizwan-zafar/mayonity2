@@ -1,6 +1,19 @@
 import { siteUrl } from "@/lib/utils";
 
+const ORGANIZATION_DIRECTORY_PROFILES = [
+  "https://www.goodfirms.co/company/mayonity",
+  "https://www.sortlist.com/agency/mayonity",
+  "https://www.crunchbase.com/organization/mayonity",
+];
+
 export function organizationJsonLd(settings, socials = []) {
+  const sameAs = [
+    ...new Set([
+      ...socials.map((item) => item.url).filter(Boolean),
+      ...ORGANIZATION_DIRECTORY_PROFILES,
+    ]),
+  ];
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -15,7 +28,7 @@ export function organizationJsonLd(settings, socials = []) {
           streetAddress: settings.address,
         }
       : undefined,
-    sameAs: socials.map((item) => item.url).filter(Boolean),
+    sameAs,
     description:
       settings.description ||
       "Mayonity is a software development company creating intelligent digital experiences for businesses ready for the future.",

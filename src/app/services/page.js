@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { PageHero } from "@/components/ui/Section";
 import { getActiveServices } from "@/lib/data";
+import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Services",
-  description: "Website design and development, WordPress, mobile apps, e-commerce, UI/UX, data and technology consulting from Mayonity.",
+  title: "Custom Software, Web and App Development Services",
+  description:
+    "Custom software, websites, mobile apps, online stores and UI/UX design for startups and small businesses. One team from design to launch, with support after.",
   canonical: "/services",
 });
 
@@ -36,6 +38,18 @@ export default async function ServicesPage() {
               <span className="self-center text-sm text-accent">Open →</span>
             </Link>
           ))}
+        </div>
+        <div className="mt-12 border-t border-white/10 pt-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Cost guides</p>
+          <ul className="mt-4 grid gap-2 text-sm text-muted">
+            {COST_GUIDE_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

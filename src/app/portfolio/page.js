@@ -5,8 +5,9 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Portfolio",
-  description: "Selected Mayonity work across web, mobile, e-commerce, WordPress and UI/UX.",
+  title: "Portfolio: Websites, Apps and Online Stores",
+  description:
+    "See recent work from Mayonity: an online fashion store, a financial planning web app, a learning app and more. Real projects built by our remote team.",
   canonical: "/portfolio",
 });
 

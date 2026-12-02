@@ -1,11 +1,13 @@
 import { PageHero, CtaBand } from "@/components/ui/Section";
 import { getSettings } from "@/lib/data";
+import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export const metadata = {
+export const metadata = buildStaticPageMetadata({
   title: "Careers",
-  description: "Join Mayonity — designers, engineers and strategists building what comes next.",
-  alternates: { canonical: "/careers" },
-};
+  description:
+    "Join Mayonity, a small remote team in Lahore. See open roles and how we work. We hire designers and engineers who like clear briefs and steady remote delivery.",
+  canonical: "/careers",
+});
 
 export default async function CareersPage() {
   const settings = await getSettings();

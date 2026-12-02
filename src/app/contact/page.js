@@ -6,8 +6,9 @@ import { JsonLd, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Contact",
-  description: "Have an idea from the future? Contact Mayonity to start a project.",
+  title: "Contact Us: Get a Written Project Quote",
+  description:
+    "Tell us about your project and get a written quote with scope, timeline and price. We work with clients in Singapore, Malaysia and Australia. Minimum project USD 1,000.",
   canonical: "/contact",
 });
 

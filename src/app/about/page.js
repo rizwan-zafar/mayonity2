@@ -3,9 +3,9 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "About Mayonity",
+  title: "About Us: A Remote Design and Development Team",
   description:
-    "Mayonity is a software development and digital solutions company. Design, engineering, AI and business — building products for what comes next.",
+    "Mayonity is a remote design and development team in Lahore. We build websites, web apps, mobile apps and online stores for clients in Singapore, Malaysia and Australia.",
   canonical: "/about",
 });
 

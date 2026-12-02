@@ -2,12 +2,14 @@ import { PageHero } from "@/components/ui/Section";
 import { TestimonialsStage } from "@/components/home/TestimonialsStage";
 import { getActiveTestimonials } from "@/lib/data";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export const metadata = {
-  title: "Testimonials",
-  description: "Client feedback on Mayonity — product, design and engineering partnerships.",
-  alternates: { canonical: "/testimonials" },
-};
+export const metadata = buildStaticPageMetadata({
+  title: "Client Feedback",
+  description:
+    "Read what clients say about working with Mayonity. Feedback comes from real clients and we only publish what clients have written themselves.",
+  canonical: "/testimonials",
+});
 
 export default async function TestimonialsPage() {
   const testimonials = await getActiveTestimonials();

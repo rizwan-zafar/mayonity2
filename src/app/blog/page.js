@@ -6,8 +6,9 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 export const metadata = buildStaticPageMetadata({
-  title: "Journal",
-  description: "Mayonity writing on technology, product, design, mobile, commerce and digital transformation.",
+  title: "Blog: Cost Guides and Practical Software Advice",
+  description:
+    "Plain-English guides on what websites, apps and custom software cost in Singapore, Malaysia and Australia, plus advice on choosing the right team.",
   canonical: "/blog",
 });
 
@@ -37,7 +38,7 @@ export default async function BlogPage({ searchParams }) {
           <div className="grid gap-5">
             {posts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="grid gap-4 rounded-[1.4rem] border border-white/10 p-4 md:grid-cols-[220px_1fr]">
-                <img src={post.featuredImage} alt="" className="aspect-video w-full rounded-xl object-cover" />
+                <img src={post.featuredImage} alt={post.title} className="aspect-video w-full rounded-xl object-cover" />
                 <div>
                   <p className="font-mono text-xs text-cyan">{post.category?.name} · {formatDate(post.publishedAt)}</p>
                   <h2 className="display mt-2 text-3xl">{post.title}</h2>
