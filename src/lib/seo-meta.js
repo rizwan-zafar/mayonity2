@@ -28,8 +28,8 @@ export function shareImagesMeta(imageUrl) {
   };
 }
 
-export function buildStaticPageMetadata({ title, description, canonical }) {
-  const images = shareImagesMeta();
+export function buildStaticPageMetadata({ title, description, canonical, image }) {
+  const images = shareImagesMeta(image);
   return {
     title,
     description,

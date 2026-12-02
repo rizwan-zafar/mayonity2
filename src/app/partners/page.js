@@ -4,11 +4,14 @@ import { ScopingSprintCta } from "@/components/partners/ScopingSprintCta";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
+const PARTNERS_OG_IMAGE = "https://mayonity.com/og-partners.png";
+
 export const metadata = buildStaticPageMetadata({
   title: "Development Partner for Agencies in SG, MY and AU",
   description:
     "A remote development team in Lahore for small agencies and consultants. Websites and web apps built to your brief, from USD 1,000. Start with one small project.",
   canonical: "/partners",
+  image: PARTNERS_OG_IMAGE,
 });
 
 const FAQS = [
