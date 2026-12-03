@@ -5,7 +5,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 import { BlogIndex } from "@/components/blog/BlogIndex";
 
-export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
+export const revalidate = 86400;
 
 export const metadata = buildStaticPageMetadata({
   title: "Blog: Cost Guides and Practical Software Advice",

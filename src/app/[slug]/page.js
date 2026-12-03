@@ -19,7 +19,7 @@ import { parseJson, splitParagraphs } from "@/lib/utils";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 import { skipDbForBuild } from "@/lib/build-skip-db";
 
-export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   if (skipDbForBuild()) return [];

@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/Section";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
+export const revalidate = 86400;
 
 export const metadata = buildStaticPageMetadata({
   title: "Website Cost Calculator: Singapore, Malaysia, Australia",

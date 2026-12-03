@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/utils";
 import { STATIC_SITE_BUILD_DATE } from "@/lib/build-info";
 
 export const dynamic = "force-dynamic";
-export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
+export const revalidate = 86400;
 
 const SITEMAP_CACHE_MS = 15 * 60 * 1000;
 

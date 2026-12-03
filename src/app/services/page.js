@@ -5,7 +5,7 @@ import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
+export const revalidate = 86400;
 
 export const metadata = buildStaticPageMetadata({
   title: "Custom Software, Web and App Development Services",

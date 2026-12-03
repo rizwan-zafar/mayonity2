@@ -11,10 +11,9 @@ import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { buildOpenGraphImages } from "@/lib/seo-meta";
 import { getActiveLocations, getSettings, getSocialLinks, getActiveServices } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
-import { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 import "./globals.css";
 
-export { revalidate };
+export const revalidate = 86400;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
