@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/ui/Section";
 import { getSettings } from "@/lib/data";
 
-export const revalidate = 3600;
+export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 
 export const metadata = {
   title: "Privacy Policy",

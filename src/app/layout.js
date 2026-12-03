@@ -11,7 +11,10 @@ import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { buildOpenGraphImages } from "@/lib/seo-meta";
 import { getActiveLocations, getSettings, getSocialLinks, getActiveServices } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
+import { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 import "./globals.css";
+
+export { revalidate };
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,8 +31,6 @@ const syne = Syne({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
 });
-
-export const revalidate = 3600;
 
 const FALLBACK_TITLE = "Mayonity — Software for What Comes Next";
 const FALLBACK_DESCRIPTION =

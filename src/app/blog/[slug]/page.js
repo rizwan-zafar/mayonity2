@@ -10,7 +10,7 @@ import { BlogArticleView } from "@/components/blog/BlogArticleView";
 import { BlogViewBeacon } from "@/components/blog/BlogViewBeacon";
 import { skipDbForBuild } from "@/lib/build-skip-db";
 
-export const revalidate = 3600;
+export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 
 export async function generateStaticParams() {
   if (skipDbForBuild()) return [];

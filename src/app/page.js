@@ -14,7 +14,7 @@ import { getHomeData } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
 import { buildOpenGraphImages } from "@/lib/seo-meta";
 
-export const revalidate = 3600;
+export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 
 const HOME_META = {
   title: "Custom Software & Digital Product Development | Mayonity",

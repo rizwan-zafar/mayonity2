@@ -9,7 +9,7 @@ import { shareImagesMeta } from "@/lib/seo-meta";
 import { AttributionTracker } from "@/components/analytics/AttributionTracker";
 import { skipDbForBuild } from "@/lib/build-skip-db";
 
-export const revalidate = 3600;
+export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 
 export async function generateStaticParams() {
   if (skipDbForBuild()) return [];

@@ -2,7 +2,7 @@ import { PageHero, CtaBand } from "@/components/ui/Section";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
-export const revalidate = 3600;
+export { PUBLIC_REVALIDATE_SECONDS as revalidate } from "@/lib/cache-revalidate";
 
 export const metadata = buildStaticPageMetadata({
   title: "About Us: A Remote Design and Development Team",
