@@ -169,7 +169,7 @@ Workflow: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)
 1. `npm ci`
 2. `npx prisma generate`
 3. `npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > prisma/deploy.sql` (reference SQL only; **not** applied on server)
-4. `NODE_ENV=production` + `SKIP_DB_BUILD=1` → `npx next build`
+4. `NODE_ENV=production` + `SKIP_DB_BUILD=1` → `npm run build` (uses `next build --webpack` for `next/font` on CI)
 5. Tarball → `mayonity-release.tar.gz` (excludes `.git`, `.github`, `.env`, `public/uploads`, local SSH keys)
 6. SSH: upload `.env` from secrets, extract tarball into `CPANEL_APP_PATH`
 7. Run [`scripts/cpanel-build.sh`](../scripts/cpanel-build.sh) (restart Node app; **does not** sync schema)
