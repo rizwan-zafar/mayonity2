@@ -14,6 +14,10 @@ import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 86400;
 
+const DEFAULT_SECTION_HEADING = "What we build";
+const DEFAULT_CTA_COPY =
+  "Tell us about your project and we'll reply within one business day.";
+
 export async function generateStaticParams() {
   if (skipDbForBuild()) return [];
   try {
@@ -105,7 +109,7 @@ export default async function ServiceDetailPage({ params }) {
       </section>
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-16 md:grid-cols-2 md:px-8">
         <article className="glass rounded-[1.6rem] p-8">
-          <h2 className="display text-3xl">What we build</h2>
+          <h2 className="display text-3xl">{service.sectionHeading?.trim() || DEFAULT_SECTION_HEADING}</h2>
           <p className="mt-4 text-muted">{service.whatWeBuild}</p>
         </article>
         <article className="glass rounded-[1.6rem] p-8">
@@ -176,7 +180,7 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </section>
       ) : null}
-      <CtaBand title="Start your project" copy={`Tell us about the ${service.name.toLowerCase()} you want to exist.`} />
+      <CtaBand title="Start your project" copy={service.ctaText?.trim() || DEFAULT_CTA_COPY} />
     </>
   );
 }

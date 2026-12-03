@@ -112,6 +112,8 @@ export async function saveService(formData) {
     shortDesc: String(formData.get("shortDesc") || ""),
     description: String(formData.get("description") || ""),
     whatWeBuild: String(formData.get("whatWeBuild") || ""),
+    sectionHeading: String(formData.get("sectionHeading") || "").trim() || null,
+    ctaText: String(formData.get("ctaText") || "").trim() || null,
     approach: String(formData.get("approach") || ""),
     technologies: jsonList(formData.get("technologies")),
     benefits: jsonList(formData.get("benefits")),

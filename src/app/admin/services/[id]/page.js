@@ -40,6 +40,17 @@ export default async function ServiceFormPage({ params }) {
       <Field label="Short description" name="shortDesc" defaultValue={item?.shortDesc} textarea />
       <Field label="Description" name="description" defaultValue={item?.description} textarea />
       <Field label="What we build" name="whatWeBuild" defaultValue={item?.whatWeBuild} textarea />
+      <Field
+        label="Section heading (optional; default: What we build)"
+        name="sectionHeading"
+        defaultValue={item?.sectionHeading || ""}
+      />
+      <Field
+        label="CTA text (optional; default: Tell us about your project and we'll reply within one business day.)"
+        name="ctaText"
+        defaultValue={item?.ctaText || ""}
+        textarea
+      />
       <Field label="Approach" name="approach" defaultValue={item?.approach} textarea />
       <Field label="Technologies (one per line)" name="technologies" defaultValue={lines(item?.technologies)} textarea />
       <Field label="Benefits" name="benefits" defaultValue={lines(item?.benefits)} textarea />

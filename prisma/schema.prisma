@@ -28,8 +28,10 @@ model Service {
   number           String
   shortDesc        String      @db.Text
   description      String      @db.Text
-  whatWeBuild  String      @db.Text
-  approach     String      @db.Text
+  whatWeBuild      String      @db.Text
+  sectionHeading   String?
+  ctaText          String?     @db.Text
+  approach         String      @db.Text
   technologies String      @db.Text
   benefits     String      @db.Text
   features     String      @db.Text

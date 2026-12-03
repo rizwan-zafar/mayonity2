@@ -140,6 +140,19 @@ ALTER TABLE `Portfolio`
 
 
 -- -----------------------------------------------------------------------------
+-- 8) REQUIRED — Service section heading & CTA overrides (run once)
+--    Status: [ ] not run
+-- -----------------------------------------------------------------------------
+
+-- CHECK (optional):
+-- SHOW COLUMNS FROM `Service` LIKE 'sectionHeading';
+
+-- ALTER TABLE `Service`
+--   ADD COLUMN `sectionHeading` VARCHAR(191) NULL AFTER `whatWeBuild`,
+--   ADD COLUMN `ctaText` TEXT NULL AFTER `sectionHeading`;
+
+
+-- -----------------------------------------------------------------------------
 -- No other SQL required for:
 --   - sitemap static URLs (no lastModified)
 --   - view counter without touching updatedAt
