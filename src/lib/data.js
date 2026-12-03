@@ -1,16 +1,24 @@
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
+import {
+  BUILD_EMPTY_BLOG_INDEX,
+  BUILD_EMPTY_HOME,
+  skipDbForBuild,
+} from "@/lib/build-skip-db";
 
 export const getSettings = cache(async () => {
+  if (skipDbForBuild()) return {};
   const rows = await prisma.siteSetting.findMany();
   return Object.fromEntries(rows.map((row) => [row.key, row.value]));
 });
 
 export const getSocialLinks = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.socialLink.findMany({ orderBy: { sortOrder: "asc" } });
 });
 
 export const getActiveServices = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.service.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -18,6 +26,7 @@ export const getActiveServices = cache(async () => {
 });
 
 export const getActiveLocations = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.location.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -25,12 +34,14 @@ export const getActiveLocations = cache(async () => {
 });
 
 export async function getLocationBySlug(slug) {
+  if (skipDbForBuild()) return null;
   return prisma.location.findFirst({
     where: { slug, status: "active" },
   });
 }
 
 export const getFeaturedPortfolio = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.portfolio.findMany({
     where: { status: "published", featured: true },
     orderBy: { sortOrder: "asc" },
@@ -38,6 +49,7 @@ export const getFeaturedPortfolio = cache(async () => {
 });
 
 export const getServiceBySlug = cache(async (slug) => {
+  if (skipDbForBuild()) return null;
   return prisma.service.findFirst({
     where: { slug, status: "active" },
     include: {
@@ -51,6 +63,7 @@ export const getServiceBySlug = cache(async (slug) => {
 });
 
 export const getPublishedPortfolio = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.portfolio.findMany({
     where: { status: "published" },
     orderBy: { sortOrder: "asc" },
@@ -59,6 +72,7 @@ export const getPublishedPortfolio = cache(async () => {
 });
 
 export const getPortfolioBySlug = cache(async (slug) => {
+  if (skipDbForBuild()) return null;
   return prisma.portfolio.findFirst({
     where: { slug, status: "published" },
     include: {
@@ -69,6 +83,7 @@ export const getPortfolioBySlug = cache(async (slug) => {
 });
 
 export const getRelatedPortfolio = cache(async (slug, category) => {
+  if (skipDbForBuild()) return [];
   return prisma.portfolio.findMany({
     where: {
       status: "published",
@@ -81,6 +96,7 @@ export const getRelatedPortfolio = cache(async (slug, category) => {
 });
 
 export const getActiveTeam = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.teamMember.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -88,6 +104,7 @@ export const getActiveTeam = cache(async () => {
 });
 
 export const getActiveTestimonials = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.testimonial.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -95,6 +112,7 @@ export const getActiveTestimonials = cache(async () => {
 });
 
 export const getActiveClients = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.client.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -102,10 +120,12 @@ export const getActiveClients = cache(async () => {
 });
 
 export const getStatistics = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.statistic.findMany({ orderBy: { sortOrder: "asc" } });
 });
 
 export const getTechnologies = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.technology.findMany({
     where: { status: "active" },
     orderBy: { sortOrder: "asc" },
@@ -113,10 +133,12 @@ export const getTechnologies = cache(async () => {
 });
 
 export const getProcessSteps = cache(async () => {
+  if (skipDbForBuild()) return [];
   return prisma.processStep.findMany({ orderBy: { sortOrder: "asc" } });
 });
 
 export async function getHomeData() {
+  if (skipDbForBuild()) return { ...BUILD_EMPTY_HOME };
   const [
     settings,
     socials,
@@ -170,6 +192,7 @@ export async function getPublishedPosts({
   take = 12,
   skip = 0,
 } = {}) {
+  if (skipDbForBuild()) return { ...BUILD_EMPTY_BLOG_INDEX };
   const where = {
     published: true,
     ...(category ? { category: { slug: category } } : {}),
@@ -230,6 +253,7 @@ const blogPostDetailInclude = {
 };
 
 export const getPostBySlug = cache(async (slug) => {
+  if (skipDbForBuild()) return null;
   return prisma.blogPost.findFirst({
     where: { slug, published: true },
     include: blogPostDetailInclude,
@@ -246,6 +270,7 @@ export async function getPostByIdForPreview(id) {
 }
 
 export async function getPublishedPostSlugs() {
+  if (skipDbForBuild()) return [];
   return prisma.blogPost.findMany({
     where: { published: true },
     select: { slug: true },
@@ -253,6 +278,7 @@ export async function getPublishedPostSlugs() {
 }
 
 export async function getPublishedPortfolioSlugs() {
+  if (skipDbForBuild()) return [];
   return prisma.portfolio.findMany({
     where: { status: "published" },
     select: { slug: true },
@@ -260,6 +286,7 @@ export async function getPublishedPortfolioSlugs() {
 }
 
 export async function getRelatedPosts(post) {
+  if (skipDbForBuild()) return [];
   return prisma.blogPost.findMany({
     where: {
       published: true,

@@ -17,15 +17,12 @@ import {
 import { CtaBand } from "@/components/ui/Section";
 import { parseJson, splitParagraphs } from "@/lib/utils";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
+import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 3600;
 
-function buildPhaseWithoutDb() {
-  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
-}
-
 export async function generateStaticParams() {
-  if (buildPhaseWithoutDb()) return [];
+  if (skipDbForBuild()) return [];
   try {
     const locations = await getActiveLocations();
     return locations

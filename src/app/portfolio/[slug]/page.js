@@ -7,15 +7,12 @@ import { parseJson, siteUrl } from "@/lib/utils";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { shareImagesMeta } from "@/lib/seo-meta";
 import { AttributionTracker } from "@/components/analytics/AttributionTracker";
+import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 3600;
 
-function buildPhaseWithoutDb() {
-  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
-}
-
 export async function generateStaticParams() {
-  if (buildPhaseWithoutDb()) return [];
+  if (skipDbForBuild()) return [];
   try {
     const rows = await getPublishedPortfolioSlugs();
     return rows.map(({ slug }) => ({ slug }));

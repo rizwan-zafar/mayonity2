@@ -8,15 +8,12 @@ import { AttributionTracker } from "@/components/analytics/AttributionTracker";
 import { BlogArticleAnalytics } from "@/components/analytics/BlogArticleAnalytics";
 import { BlogArticleView } from "@/components/blog/BlogArticleView";
 import { BlogViewBeacon } from "@/components/blog/BlogViewBeacon";
+import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 3600;
 
-function buildPhaseWithoutDb() {
-  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
-}
-
 export async function generateStaticParams() {
-  if (buildPhaseWithoutDb()) return [];
+  if (skipDbForBuild()) return [];
   try {
     const rows = await getPublishedPostSlugs();
     return rows.map(({ slug }) => ({ slug }));

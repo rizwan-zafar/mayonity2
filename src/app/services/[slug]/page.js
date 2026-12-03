@@ -10,15 +10,12 @@ import { EcommercePage } from "./EcommercePage";
 import { WebDevelopmentPage } from "./WebDevelopmentPage";
 import { WordPressPage } from "./WordPressPage";
 import { SiteImage } from "@/components/ui/SiteImage";
+import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 3600;
 
-function buildPhaseWithoutDb() {
-  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
-}
-
 export async function generateStaticParams() {
-  if (buildPhaseWithoutDb()) return [];
+  if (skipDbForBuild()) return [];
   try {
     const services = await getActiveServices();
     return services.map((item) => ({ slug: item.slug }));

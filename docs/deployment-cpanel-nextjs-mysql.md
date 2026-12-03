@@ -140,7 +140,7 @@ app.prepare().then(() => {
 
 ### Build-time database access
 
-Many routes use `export const dynamic = "force-dynamic"`. CI and `cpanel-pack.sh` set **`SKIP_DB_BUILD=1`** so `next build` does not require a live DB when something still reads env at build time (see [`src/app/sitemap.js`](../src/app/sitemap.js)).
+CI and `cpanel-pack.sh` set **`SKIP_DB_BUILD=1`** so `next build` on GitHub does not open MySQL (cPanel `127.0.0.1` is unreachable from the runner). Prisma reads are skipped via [`src/lib/build-skip-db.js`](../src/lib/build-skip-db.js) and [`src/lib/data.js`](../src/lib/data.js); slug `generateStaticParams` return `[]` and the sitemap falls back to static URLs until the app runs on the server.
 
 ### Environment variables
 
