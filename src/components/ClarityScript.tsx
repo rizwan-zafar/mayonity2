@@ -1,6 +1,5 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { shouldLoadAnalytics } from "@/lib/analyticsExclusion";
@@ -9,14 +8,9 @@ const CLARITY_ID = "zi2q27msj4";
 
 export function ClarityScript() {
   const pathname = usePathname();
-  const [loadAnalytics, setLoadAnalytics] = useState<boolean | null>(null);
-
-  useLayoutEffect(() => {
-    setLoadAnalytics(shouldLoadAnalytics(pathname));
-  }, [pathname]);
 
   if (process.env.NODE_ENV !== "production") return null;
-  if (loadAnalytics !== true) return null;
+  if (!shouldLoadAnalytics(pathname)) return null;
 
   return (
     <Script id="microsoft-clarity" strategy="afterInteractive">

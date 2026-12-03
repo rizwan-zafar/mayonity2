@@ -3,7 +3,8 @@ export const NOTRACK_COOKIE_NAME = "mayonity_notrack";
 
 /** @param {string | null | undefined} pathname */
 export function isAdminAnalyticsPath(pathname) {
-  return pathname?.startsWith("/admin") ?? false;
+  if (!pathname) return false;
+  return pathname.startsWith("/admin") || pathname.startsWith("/api/admin");
 }
 
 /** @param {string | null | undefined} pathname */

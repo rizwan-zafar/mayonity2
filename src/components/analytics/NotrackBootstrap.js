@@ -3,13 +3,14 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import {
+  isAdminAnalyticsPath,
   isNotrackBootstrapPath,
   NOTRACK_COOKIE_NAME,
   NOTRACK_STORAGE_KEY,
 } from "@/lib/analyticsExclusion";
 
 const bootstrapScript = `(function(){
-  if(location.pathname.indexOf("/admin")===0)return;
+  if(location.pathname.indexOf("/admin")===0||location.pathname.indexOf("/api/admin")===0)return;
   var key=${JSON.stringify(NOTRACK_STORAGE_KEY)};
   var cookieName=${JSON.stringify(NOTRACK_COOKIE_NAME)};
   var params=new URLSearchParams(window.location.search);
@@ -25,7 +26,7 @@ const bootstrapScript = `(function(){
 
 export function NotrackBootstrap() {
   const pathname = usePathname();
-  if (!isNotrackBootstrapPath(pathname)) return null;
+  if (isAdminAnalyticsPath(pathname) || !isNotrackBootstrapPath(pathname)) return null;
 
   return (
     <Script id="mayonity-notrack-bootstrap" strategy="beforeInteractive">

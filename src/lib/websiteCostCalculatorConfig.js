@@ -115,8 +115,8 @@ export const WEBSITE_COST_CALCULATOR_CONFIG = {
       defaultPageTier: "16_to_40",
       ranges: {
         SGD: [30000, 100000],
-        MYR: [60000, 200000],
-        AUD: [30000, 100000],
+        MYR: [20000, 200000],
+        AUD: [20000, 100000],
         USD: [20000, 80000],
       },
     },
