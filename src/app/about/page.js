@@ -2,10 +2,12 @@ import { PageHero, CtaBand } from "@/components/ui/Section";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
+export const revalidate = 3600;
+
 export const metadata = buildStaticPageMetadata({
   title: "About Us: A Remote Design and Development Team",
   description:
-    "Mayonity is a remote design and development team in Lahore. We build websites, web apps, mobile apps and online stores for clients in Singapore, Malaysia and Australia.",
+    "Remote design and development team in Lahore. We build websites, web apps, mobile apps and online stores for clients in Singapore, Malaysia and Australia.",
   canonical: "/about",
 });
 

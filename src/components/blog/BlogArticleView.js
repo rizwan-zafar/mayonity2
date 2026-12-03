@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatDate, readingTimeFrom, siteUrl } from "@/lib/utils";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { COST_GUIDE_SLUGS_WITH_QUOTE_PROMO, QuoteReviewPromo } from "@/components/marketing/QuoteReviewPromo";
 
 /**
@@ -39,10 +40,13 @@ export function BlogArticleView({ post, settings, related, html, toc, isPreview 
             href="/team"
             className="mt-6 flex max-w-md items-center gap-4 rounded-[1.3rem] border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/20"
           >
-            <img
+            <SiteImage
               src={post.teamMember.photo}
               alt={post.teamMember.name}
+              width={56}
+              height={56}
               className="h-14 w-14 shrink-0 rounded-full border border-white/10 object-cover"
+              sizes="56px"
             />
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Written by</p>
@@ -53,11 +57,15 @@ export function BlogArticleView({ post, settings, related, html, toc, isPreview 
         ) : (
           <p className="mt-4 text-sm text-muted">By {siteName}</p>
         )}
-        <img
-          src={post.featuredImage}
-          alt={post.title}
-          className="mt-10 w-full rounded-[1.8rem] border border-white/10 object-cover"
-        />
+        <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-[1.8rem] border border-white/10">
+          <SiteImage
+            src={post.featuredImage}
+            alt={post.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 80rem"
+          />
+        </div>
       </div>
       <div className="mx-auto mt-12 grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.5fr]">
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">

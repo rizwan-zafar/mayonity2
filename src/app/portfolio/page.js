@@ -4,6 +4,8 @@ import { getPublishedPortfolio } from "@/lib/data";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
+export const revalidate = 3600;
+
 export const metadata = buildStaticPageMetadata({
   title: "Portfolio: Websites, Apps and Online Stores",
   description:

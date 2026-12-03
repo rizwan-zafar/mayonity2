@@ -5,8 +5,10 @@ import {
   getPublishedPosts,
 } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
+import { STATIC_SITE_BUILD_DATE } from "@/lib/build-info";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITEMAP_CACHE_MS = 15 * 60 * 1000;
 
@@ -30,6 +32,7 @@ function staticEntries() {
     "/terms-and-conditions",
   ].map((path) => ({
     url: siteUrl(path || "/"),
+    lastModified: STATIC_SITE_BUILD_DATE,
     changeFrequency: path === "/blog" ? "weekly" : "monthly",
     priority: path === "" ? 1 : 0.7,
   }));

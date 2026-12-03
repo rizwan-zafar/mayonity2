@@ -1,0 +1,29 @@
+# Mayonity
+
+Mayonity is a remote design and development team building custom web applications, ecommerce platforms, mobile apps, and WordPress solutions for businesses in Singapore, Malaysia, and Australia.
+
+## Key pages
+
+- Home: https://mayonity.com/
+- Services: https://mayonity.com/services
+- Web designing: https://mayonity.com/services/web-designing
+- Web development: https://mayonity.com/services/web-development
+- WordPress solutions: https://mayonity.com/services/wordpress-solutions
+- App designing: https://mayonity.com/services/app-designing
+- App development: https://mayonity.com/services/app-development
+- Ecommerce: https://mayonity.com/services/ecommerce
+- UI/UX: https://mayonity.com/services/ui-ux
+- Data entry: https://mayonity.com/services/data-entry
+- IT consulting: https://mayonity.com/services/it-consulting
+- Singapore: https://mayonity.com/singapore
+- Malaysia: https://mayonity.com/malaysia
+- Australia: https://mayonity.com/australia
+- Website cost calculator: https://mayonity.com/website-cost-calculator
+- Partners: https://mayonity.com/partners
+- Portfolio: https://mayonity.com/portfolio
+
+## Cost guides (blog)
+
+- Website development cost in Singapore: https://mayonity.com/blog/website-development-cost-singapore
+- Website development cost in Malaysia: https://mayonity.com/blog/website-development-cost-malaysia
+- Website development cost in Australia: https://mayonity.com/blog/website-development-cost-australia

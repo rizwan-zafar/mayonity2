@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { unstable_noStore as noStore } from "next/cache";
 import { notFound } from "next/navigation";
 import {
   getActiveServices,
@@ -19,21 +18,33 @@ import { CtaBand } from "@/components/ui/Section";
 import { parseJson, splitParagraphs } from "@/lib/utils";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
-export const revalidate = 0;
+export const revalidate = 3600;
+
+function buildPhaseWithoutDb() {
+  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
+}
+
+export async function generateStaticParams() {
+  if (buildPhaseWithoutDb()) return [];
+  try {
+    const locations = await getActiveLocations();
+    return locations
+      .filter((item) => !isReservedLocationSlug(item.slug))
+      .map((item) => ({ slug: item.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }) {
-  noStore();
   const { slug } = await params;
-  if (isReservedLocationSlug(slug)) return { title: "Not found" };
+  if (isReservedLocationSlug(slug)) notFound();
   const location = await getLocationBySlug(slug);
-  if (!location) return { title: "Not found" };
+  if (!location) notFound();
   return buildLocationMetadata(location);
 }
 
 export default async function LocationPage({ params }) {
-  noStore();
   const { slug } = await params;
   if (isReservedLocationSlug(slug)) notFound();
 

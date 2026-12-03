@@ -5,10 +5,12 @@ import { getActiveServices, getSettings, getSocialLinks } from "@/lib/data";
 import { JsonLd, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
+export const revalidate = 3600;
+
 export const metadata = buildStaticPageMetadata({
   title: "Contact Us: Get a Written Project Quote",
   description:
-    "Tell us about your project and get a written quote with scope, timeline and price. We work with clients in Singapore, Malaysia and Australia. Minimum project USD 1,000.",
+    "Request a written quote with scope, timeline and price. We work with clients in Singapore, Malaysia and Australia. Minimum project USD 1,000.",
   canonical: "/contact",
 });
 

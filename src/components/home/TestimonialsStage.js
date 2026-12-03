@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionHeading } from "@/components/ui/Section";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export function TestimonialsStage({ testimonials }) {
   const [index, setIndex] = useState(0);
@@ -13,8 +14,14 @@ export function TestimonialsStage({ testimonials }) {
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Client signal" title="People we have built with." />
         <div className="mt-12 grid gap-8 overflow-hidden rounded-[2rem] border border-white/10 p-6 md:grid-cols-[0.8fr_1.2fr] md:p-10">
-          <div className="overflow-hidden rounded-[1.5rem] bg-white/5">
-            <img src={item.photo} alt={item.name} className="h-full w-full object-cover" />
+          <div className="relative min-h-[240px] overflow-hidden rounded-[1.5rem] bg-white/5 md:min-h-full">
+            <SiteImage
+              src={item.photo}
+              alt={item.name}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 400px"
+            />
           </div>
           <div className="flex flex-col justify-between">
             <blockquote className="display text-[clamp(1.6rem,3vw,2.8rem)] leading-[1.15] text-white">

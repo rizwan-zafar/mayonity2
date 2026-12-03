@@ -1,16 +1,33 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/ui/Section";
-import { getPortfolioBySlug, getPublishedPortfolio, getRelatedPortfolio } from "@/lib/data";
+import { getPortfolioBySlug, getPublishedPortfolioSlugs, getRelatedPortfolio } from "@/lib/data";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { parseJson, siteUrl } from "@/lib/utils";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { shareImagesMeta } from "@/lib/seo-meta";
 import { AttributionTracker } from "@/components/analytics/AttributionTracker";
 
+export const revalidate = 3600;
+
+function buildPhaseWithoutDb() {
+  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
+}
+
+export async function generateStaticParams() {
+  if (buildPhaseWithoutDb()) return [];
+  try {
+    const rows = await getPublishedPortfolioSlugs();
+    return rows.map(({ slug }) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = await getPortfolioBySlug(slug);
-  if (!project) return { title: "Project" };
+  if (!project) notFound();
   const title = project.seoTitle?.trim() || project.name;
   const description = project.metaDescription?.trim() || project.shortDesc;
   const images = shareImagesMeta(project.image);
@@ -59,8 +76,14 @@ export default async function PortfolioDetailPage({ params }) {
           </p>
           <h1 className="display mt-4 text-[clamp(2.8rem,7vw,6rem)]">{project.name}</h1>
           <p className="mt-5 max-w-2xl body-copy">{project.shortDesc}</p>
-          <div className="mt-8 overflow-hidden rounded-[1.8rem] border border-white/10">
-            <img src={project.image} alt={project.name} className="w-full object-cover" />
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[1.8rem] border border-white/10">
+            <SiteImage
+              src={project.image}
+              alt={project.name}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 80rem"
+            />
           </div>
         </div>
       </section>
@@ -96,7 +119,15 @@ export default async function PortfolioDetailPage({ params }) {
           <h2 className="display text-4xl">Gallery</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {project.images.map((image) => (
-              <img key={image.id} src={image.url} alt={image.alt} className="rounded-[1.4rem] border border-white/10" />
+              <SiteImage
+                key={image.id}
+                src={image.url}
+                alt={image.alt}
+                width={960}
+                height={720}
+                className="rounded-[1.4rem] border border-white/10"
+                sizes="(max-width: 768px) 100vw, 480px"
+              />
             ))}
           </div>
         </section>
@@ -107,7 +138,9 @@ export default async function PortfolioDetailPage({ params }) {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {related.map((item) => (
               <Link key={item.slug} href={`/portfolio/${item.slug}`} className="overflow-hidden rounded-[1.4rem] border border-white/10">
-                <img src={item.image} alt={item.name} className="aspect-video w-full object-cover" />
+                <div className="relative aspect-video w-full">
+                  <SiteImage src={item.image} alt={item.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 320px" />
+                </div>
                 <div className="p-4">
                   <h3 className="display text-2xl">{item.name}</h3>
                 </div>

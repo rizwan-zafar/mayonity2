@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal, SectionHeading } from "@/components/ui/Section";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export function PortfolioPreview({ projects }) {
   if (!projects?.length) return null;
@@ -22,10 +23,12 @@ export function PortfolioPreview({ projects }) {
             <Reveal key={project.slug} delay={index * 0.04} className={index === 0 ? "md:col-span-2" : ""}>
               <Link href={`/portfolio/${project.slug}`} className="group block overflow-hidden rounded-[1.75rem] border border-white/10">
                 <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
-                  <img
+                  <SiteImage
                     src={project.image}
                     alt={`${project.name} project preview`}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                    fill
+                    className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/25" />
                   <div className="absolute bottom-0 p-6 md:p-8">

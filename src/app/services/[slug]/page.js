@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/ui/Section";
-import { getServiceBySlug, getSettings } from "@/lib/data";
+import { getActiveServices, getServiceBySlug, getSettings } from "@/lib/data";
 import { parseJson } from "@/lib/utils";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo";
 import { buildServiceMetadata } from "@/lib/service-metadata";
@@ -9,11 +9,28 @@ import { AppDevelopmentPage } from "./AppDevelopmentPage";
 import { EcommercePage } from "./EcommercePage";
 import { WebDevelopmentPage } from "./WebDevelopmentPage";
 import { WordPressPage } from "./WordPressPage";
+import { SiteImage } from "@/components/ui/SiteImage";
+
+export const revalidate = 3600;
+
+function buildPhaseWithoutDb() {
+  return process.env.NEXT_PHASE === "phase-production-build" && process.env.SKIP_DB_BUILD === "1";
+}
+
+export async function generateStaticParams() {
+  if (buildPhaseWithoutDb()) return [];
+  try {
+    const services = await getActiveServices();
+    return services.map((item) => ({ slug: item.slug }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
-  if (!service) return { title: "Service" };
+  if (!service) notFound();
   return buildServiceMetadata(service);
 }
 
@@ -150,7 +167,9 @@ export default async function ServiceDetailPage({ params }) {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {service.portfolios.map((project) => (
               <Link key={project.slug} href={`/portfolio/${project.slug}`} className="overflow-hidden rounded-[1.4rem] border border-white/10">
-                <img src={project.image} alt={project.name} className="aspect-video w-full object-cover" />
+                <div className="relative aspect-video w-full">
+                  <SiteImage src={project.image} alt={project.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 320px" />
+                </div>
                 <div className="p-4">
                   <h3 className="display text-2xl">{project.name}</h3>
                   <p className="mt-1 text-sm text-muted">{project.shortDesc}</p>

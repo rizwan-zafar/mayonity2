@@ -6,6 +6,8 @@ import { buildStaticPageMetadata } from "@/lib/seo-meta";
 
 const PARTNERS_OG_IMAGE = "https://mayonity.com/og-partners.png";
 
+export const revalidate = 3600;
+
 export const metadata = buildStaticPageMetadata({
   title: "Development Partner for Agencies in SG, MY and AU",
   description:

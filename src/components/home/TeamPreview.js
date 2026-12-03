@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { parseJson } from "@/lib/utils";
 import { Reveal, SectionHeading } from "@/components/ui/Section";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export function TeamPreview({ team }) {
   if (!team?.length) return null;
@@ -17,10 +18,12 @@ export function TeamPreview({ team }) {
             <Reveal key={member.name} delay={index * 0.04}>
               <article className="group overflow-hidden rounded-[1.6rem] border border-white/10">
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
+                  <SiteImage
                     src={member.photo}
                     alt={member.name}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    fill
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 320px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 transition group-hover:opacity-100" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
@@ -56,7 +59,14 @@ export function TeamGrid({ team }) {
         const skills = parseJson(member.skills, []);
         return (
           <article key={member.id} className="glass rounded-[1.6rem] p-5">
-            <img src={member.photo} alt={member.name} className="aspect-[4/5] w-full rounded-[1.2rem] object-cover" />
+            <SiteImage
+              src={member.photo}
+              alt={member.name}
+              width={600}
+              height={750}
+              className="aspect-[4/5] w-full rounded-[1.2rem] object-cover"
+              sizes="(max-width: 768px) 100vw, 320px"
+            />
             <h2 className="display mt-5 text-3xl">{member.name}</h2>
             <p className="text-sm text-cyan">{member.position}</p>
             <p className="mt-3 text-sm text-muted">{member.bio}</p>

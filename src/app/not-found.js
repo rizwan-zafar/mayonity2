@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: false },
+  alternates: {},
+};
+
 export default function NotFound() {
   return (
     <section className="flex min-h-[80vh] flex-col items-center justify-center px-5 text-center">

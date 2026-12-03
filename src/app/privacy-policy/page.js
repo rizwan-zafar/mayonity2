@@ -1,9 +1,12 @@
 import { PageHero } from "@/components/ui/Section";
 import { getSettings } from "@/lib/data";
 
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Privacy Policy",
-  description: "Privacy policy for Mayonity — how we handle inquiries, cookies and personal data.",
+  description:
+    "How Mayonity collects and uses personal data from contact forms and analytics, what cookies we use, and how you can reach us with privacy questions.",
   alternates: { canonical: "/privacy-policy" },
 };
 

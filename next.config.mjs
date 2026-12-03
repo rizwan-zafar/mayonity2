@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    BUILD_TIMESTAMP: new Date().toISOString(),
+  },
   turbopack: {
     root: path.dirname(fileURLToPath(import.meta.url)),
   },

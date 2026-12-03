@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const BRAND_VERSION = "4";
-
 /** @typedef {"compact" | "full"} LogoVariant */
 
 /**
@@ -20,7 +18,7 @@ export function Logo({ className = "", variant = "compact", priority = false }) 
     );
   }
 
-  const src = `/images/brand/mayonity-logo.png?v=${BRAND_VERSION}`;
+  const src = "/images/brand/mayonity-logo.webp";
 
   return (
     <Link
@@ -30,12 +28,11 @@ export function Logo({ className = "", variant = "compact", priority = false }) 
       <Image
         src={src}
         alt="Mayonity Tech Solutions"
-        width={1024}
-        height={1024}
+        width={512}
+        height={512}
         sizes="(max-width: 640px) 160px, 200px"
         className="h-[5.5rem] w-auto max-w-[11rem] object-contain object-left transition group-hover:brightness-110 sm:h-28 sm:max-w-[13rem]"
         priority={priority}
-        unoptimized
       />
     </Link>
   );

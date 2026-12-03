@@ -29,7 +29,7 @@ const syne = Syne({
   weight: ["500", "600", "700", "800"],
 });
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const FALLBACK_TITLE = "Mayonity — Software for What Comes Next";
 const FALLBACK_DESCRIPTION =
@@ -67,7 +67,6 @@ export async function generateMetadata() {
       apple: [{ url: "/images/brand/mayonity-icon-512.png?v=3", sizes: "512x512", type: "image/png" }],
     },
     robots: { index: true, follow: true },
-    alternates: { canonical: "/" },
   };
 }
 

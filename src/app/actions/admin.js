@@ -43,6 +43,21 @@ function revalidatePublic() {
   revalidatePath("/admin", "layout");
 }
 
+function revalidateBlog(slug) {
+  revalidatePath("/blog");
+  if (slug) revalidatePath(`/blog/${slug}`);
+}
+
+function revalidatePortfolio(slug) {
+  revalidatePath("/portfolio");
+  if (slug) revalidatePath(`/portfolio/${slug}`);
+}
+
+function revalidateService(slug) {
+  revalidatePath("/services");
+  if (slug) revalidatePath(`/services/${slug}`);
+}
+
 export async function loginAction(prev, formData) {
   const email = String(formData.get("email") || "").trim();
   const parsed = loginSchema.safeParse({
@@ -108,16 +123,23 @@ export async function saveService(formData) {
     status: String(formData.get("status") || "active"),
     sortOrder: Number(formData.get("sortOrder") || 0),
   };
-  if (id) await prisma.service.update({ where: { id }, data });
-  else await prisma.service.create({ data });
+  const saved = id
+    ? await prisma.service.update({ where: { id }, data })
+    : await prisma.service.create({ data });
   revalidatePublic();
+  revalidateService(saved.slug);
   redirect("/admin/services");
 }
 
 export async function deleteService(formData) {
   await guard();
+  const item = await prisma.service.findUnique({
+    where: { id: Number(formData.get("id")) },
+    select: { slug: true },
+  });
   await prisma.service.delete({ where: { id: Number(formData.get("id")) } });
   revalidatePublic();
+  if (item?.slug) revalidateService(item.slug);
 }
 
 export async function saveLocation(formData) {
@@ -210,13 +232,19 @@ export async function savePortfolio(formData) {
     });
   }
   revalidatePublic();
+  revalidatePortfolio(saved.slug);
   redirect("/admin/portfolio");
 }
 
 export async function deletePortfolio(formData) {
   await guard();
+  const item = await prisma.portfolio.findUnique({
+    where: { id: Number(formData.get("id")) },
+    select: { slug: true },
+  });
   await prisma.portfolio.delete({ where: { id: Number(formData.get("id")) } });
   revalidatePublic();
+  if (item?.slug) revalidatePortfolio(item.slug);
 }
 
 export async function saveTeam(formData) {
@@ -338,13 +366,19 @@ export async function savePost(formData) {
     });
   }
   revalidatePublic();
+  revalidateBlog(saved.slug);
   redirect("/admin/blog");
 }
 
 export async function deletePost(formData) {
   await guard();
+  const item = await prisma.blogPost.findUnique({
+    where: { id: Number(formData.get("id")) },
+    select: { slug: true },
+  });
   await prisma.blogPost.delete({ where: { id: Number(formData.get("id")) } });
   revalidatePublic();
+  if (item?.slug) revalidateBlog(item.slug);
 }
 
 export async function saveCategory(formData) {

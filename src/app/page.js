@@ -14,10 +14,12 @@ import { getHomeData } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
 import { buildOpenGraphImages } from "@/lib/seo-meta";
 
+export const revalidate = 3600;
+
 const HOME_META = {
   title: "Custom Software & Digital Product Development | Mayonity",
   description:
-    "Mayonity builds custom web applications, ecommerce platforms, mobile apps, and WordPress solutions for businesses that need software built around their workflows.",
+    "Mayonity builds custom web applications, ecommerce stores, mobile apps, and WordPress solutions for businesses that need software shaped around their workflows.",
 };
 
 const HOME_PROCESS = [

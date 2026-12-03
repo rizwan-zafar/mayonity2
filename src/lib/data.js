@@ -245,6 +245,20 @@ export async function getPostByIdForPreview(id) {
   });
 }
 
+export async function getPublishedPostSlugs() {
+  return prisma.blogPost.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+}
+
+export async function getPublishedPortfolioSlugs() {
+  return prisma.portfolio.findMany({
+    where: { status: "published" },
+    select: { slug: true },
+  });
+}
+
 export async function getRelatedPosts(post) {
   return prisma.blogPost.findMany({
     where: {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export function PortfolioHeroStrip({ projects }) {
   const items = (projects || []).slice(0, 3);
@@ -21,10 +22,12 @@ export function PortfolioHeroStrip({ projects }) {
               className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/5"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <img
+                <SiteImage
                   src={project.image}
                   alt={project.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                  sizes="(max-width: 640px) 100vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-0 p-4">

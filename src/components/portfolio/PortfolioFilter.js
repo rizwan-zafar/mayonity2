@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 const filters = ["All", "Web", "Mobile", "E-Commerce", "UI/UX", "WordPress", "Other"];
 
@@ -35,8 +36,14 @@ export function PortfolioFilter({ projects }) {
             href={`/portfolio/${project.slug}`}
             className="group overflow-hidden rounded-[1.6rem] border border-white/10"
           >
-            <div className="aspect-[16/10] overflow-hidden">
-              <img src={project.image} alt={project.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <SiteImage
+                src={project.image}
+                alt={project.name}
+                fill
+                className="object-cover transition duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
             <div className="p-5">
               <p className="font-mono text-xs text-cyan">{project.category} · {project.industry}</p>

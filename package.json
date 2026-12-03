@@ -10,6 +10,7 @@
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
     "db:studio": "prisma studio",
+    "optimize:uploads": "node scripts/optimize-uploads-webp.mjs",
     "cpanel:pack": "bash scripts/cpanel-pack.sh",
     "test:smtp": "node --env-file=.env scripts/test-smtp.mjs",
     "postinstall": "prisma generate",
@@ -32,6 +33,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sanitize-html": "^2.17.5",
+    "sharp": "^0.34.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {
