@@ -9,7 +9,8 @@ import { Ga4EventListeners } from "@/components/analytics/Ga4EventListeners";
 import { ClarityScript } from "@/components/ClarityScript";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { buildOpenGraphImages } from "@/lib/seo-meta";
-import { getActiveLocations, getSettings, getSocialLinks, getActiveServices } from "@/lib/data";
+import { getActiveLocations, getPostBySlug, getSettings, getSocialLinks, getActiveServices } from "@/lib/data";
+import { MVP_SINGAPORE_SLUG } from "@/lib/app-cost-guide-links";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
@@ -77,11 +78,12 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  const [settings, socials, services, locations] = await Promise.all([
+  const [settings, socials, services, locations, mvpSingaporePost] = await Promise.all([
     getSettings(),
     getSocialLinks(),
     getActiveServices(),
     getActiveLocations(),
+    getPostBySlug(MVP_SINGAPORE_SLUG),
   ]);
 
   return (
@@ -110,7 +112,13 @@ export default async function RootLayout({ children }) {
           {children}
         </main>
         <SiteChrome>
-          <Footer settings={settings} socials={socials} services={services} locations={locations} />
+          <Footer
+            settings={settings}
+            socials={socials}
+            services={services}
+            locations={locations}
+            showMvpSingaporeGuide={Boolean(mvpSingaporePost)}
+          />
         </SiteChrome>
       </body>
     </html>

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  getActiveLocations,
   getActiveServices,
   getFeaturedPortfolio,
   getLocationBySlug,
+  getPostBySlug,
   getSettings,
 } from "@/lib/data";
 import { buildLocationMetadata } from "@/lib/location-metadata";
@@ -17,6 +19,7 @@ import {
 import { CtaBand } from "@/components/ui/Section";
 import { parseJson, splitParagraphs } from "@/lib/utils";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
+import { APP_COST_GUIDE_LINKS, MVP_SINGAPORE_SLUG } from "@/lib/app-cost-guide-links";
 import { skipDbForBuild } from "@/lib/build-skip-db";
 
 export const revalidate = 86400;
@@ -53,6 +56,10 @@ export default async function LocationPage({ params }) {
   ]);
 
   if (!location) notFound();
+
+  const mvpSingaporePost =
+    location.slug === "singapore" ? await getPostBySlug(MVP_SINGAPORE_SLUG) : null;
+  const showMvpSingaporeGuide = Boolean(mvpSingaporePost);
 
   const industries = parseJson(location.industries, []);
   const cities = parseJson(location.cities, []);
@@ -193,15 +200,64 @@ export default async function LocationPage({ params }) {
         </section>
       ) : null}
 
+      {location.slug === "malaysia" ? (
+        <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Cost guides</p>
+          <ul className="mt-4 grid gap-2 text-sm text-muted">
+            <li>
+              <a
+                href={APP_COST_GUIDE_LINKS.mobileAppMalaysia.href}
+                className="hover:text-white"
+              >
+                {APP_COST_GUIDE_LINKS.mobileAppMalaysia.malaysiaPageLabel}
+              </a>
+            </li>
+            <li>
+              <a href={COST_GUIDE_LINKS[1].href} className="hover:text-white">
+                How much a website costs in Malaysia
+              </a>
+            </li>
+          </ul>
+        </section>
+      ) : null}
+
       {faqs.length ? (
         <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
           <h2 className="display text-4xl">Frequently asked questions</h2>
           {location.slug === "singapore" ? (
-            <p className="mt-6 text-sm text-muted">
-              <Link href={COST_GUIDE_LINKS[0].href} className="text-accent hover:text-white">
-                {COST_GUIDE_LINKS[0].label}
-              </Link>
-            </p>
+            <ul className="mt-6 grid gap-2 text-sm text-muted">
+              <li>
+                <a href={COST_GUIDE_LINKS[0].href} className="text-accent hover:text-white">
+                  {COST_GUIDE_LINKS[0].label}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={APP_COST_GUIDE_LINKS.appSingapore.href}
+                  className="text-accent hover:text-white"
+                >
+                  {APP_COST_GUIDE_LINKS.appSingapore.label}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={APP_COST_GUIDE_LINKS.localOffshoreSingapore.href}
+                  className="text-accent hover:text-white"
+                >
+                  {APP_COST_GUIDE_LINKS.localOffshoreSingapore.label}
+                </a>
+              </li>
+              {showMvpSingaporeGuide ? (
+                <li>
+                  <a
+                    href={APP_COST_GUIDE_LINKS.mvpSingapore.href}
+                    className="text-accent hover:text-white"
+                  >
+                    {APP_COST_GUIDE_LINKS.mvpSingapore.label}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
           ) : null}
           <div className="mt-8 grid gap-4">
             {faqs.map((item) => (

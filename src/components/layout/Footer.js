@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
+import { APP_COST_GUIDE_LINKS } from "@/lib/app-cost-guide-links";
 
-export function Footer({ settings, socials, services, locations = [] }) {
+export function Footer({ settings, socials, services, locations = [], showMvpSingaporeGuide = false }) {
   const year = new Date().getFullYear();
   const featured = (services || []).slice(0, 5);
   const locationCols = locations.length ? "md:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]" : "md:grid-cols-[1.3fr_1fr_1fr_1fr]";
@@ -65,6 +66,23 @@ export function Footer({ settings, socials, services, locations = [] }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={APP_COST_GUIDE_LINKS.mobileAppMalaysia.href} className="hover:text-white">
+                {APP_COST_GUIDE_LINKS.mobileAppMalaysia.label}
+              </a>
+            </li>
+            <li>
+              <a href={APP_COST_GUIDE_LINKS.appSingapore.href} className="hover:text-white">
+                {APP_COST_GUIDE_LINKS.appSingapore.label}
+              </a>
+            </li>
+            {showMvpSingaporeGuide ? (
+              <li>
+                <a href={APP_COST_GUIDE_LINKS.mvpSingapore.href} className="hover:text-white">
+                  {APP_COST_GUIDE_LINKS.mvpSingapore.label}
+                </a>
+              </li>
+            ) : null}
             <li><Link href="/website-cost-calculator" className="hover:text-white">Website cost calculator</Link></li>
             <li><Link href="/partners" className="hover:text-white">For agencies</Link></li>
             <li><Link href="/portfolio" className="hover:text-white">Portfolio</Link></li>

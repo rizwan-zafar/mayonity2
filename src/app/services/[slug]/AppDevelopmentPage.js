@@ -2,6 +2,9 @@ import Link from "next/link";
 import { GhostButton, MagneticButton } from "@/components/ui/MagneticButton";
 import { parseJson } from "@/lib/utils";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { APP_COST_GUIDE_LINKS } from "@/lib/app-cost-guide-links";
+
+const COST_FAQ_QUESTION = "How much does custom mobile app development cost?";
 
 const useCases = [
   {
@@ -94,9 +97,9 @@ const audiences = [
 
 const faqs = [
   {
-    question: "How much does custom mobile app development cost?",
+    question: COST_FAQ_QUESTION,
     answer:
-      "It depends on the number of platforms, features, integrations, and whether we start fresh or extend an existing app. After a short conversation we can outline a realistic range and what would change it.",
+      "It depends on the number of platforms, features, integrations, and whether we start fresh or extend an existing app. After a short conversation we can outline a realistic range and what would change it. See our guides: Mobile app cost in Malaysia and App cost in Singapore.",
   },
   {
     question: "How long does it take to build a mobile app?",
@@ -351,7 +354,29 @@ export function AppDevelopmentPage({ service }) {
           {faqs.map((item) => (
             <article key={item.question} className="rounded-[1.4rem] border border-white/10 px-6 py-5">
               <h3 className="display text-2xl">{item.question}</h3>
-              <p className="mt-3 text-muted">{item.answer}</p>
+              {item.question === COST_FAQ_QUESTION ? (
+                <p className="mt-3 text-muted">
+                  It depends on the number of platforms, features, integrations, and whether we start
+                  fresh or extend an existing app. After a short conversation we can outline a realistic
+                  range and what would change it. See our guides:{" "}
+                  <a
+                    href={APP_COST_GUIDE_LINKS.mobileAppMalaysia.href}
+                    className="text-accent hover:text-white"
+                  >
+                    {APP_COST_GUIDE_LINKS.mobileAppMalaysia.shortLabel}
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href={APP_COST_GUIDE_LINKS.appSingapore.href}
+                    className="text-accent hover:text-white"
+                  >
+                    {APP_COST_GUIDE_LINKS.appSingapore.shortLabel}
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p className="mt-3 text-muted">{item.answer}</p>
+              )}
             </article>
           ))}
         </div>
