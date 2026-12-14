@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build --webpack",
+    "build": "prisma generate && npm run db:intake:generate && next build --webpack",
     "start": "node server.js",
     "lint": "eslint",
     "db:push": "prisma db push",
@@ -13,13 +13,22 @@
     "optimize:uploads": "node scripts/optimize-uploads-webp.mjs",
     "cpanel:pack": "bash scripts/cpanel-pack.sh",
     "test:smtp": "node --env-file=.env scripts/test-smtp.mjs",
-    "postinstall": "prisma generate",
+    "test": "vitest run --config ai-powered/invoice-intake/vitest.config.ts",
+    "test:intake": "npm test",
+    "e2e:intake": "playwright test --config ai-powered/invoice-intake/playwright.config.ts",
+    "db:intake:generate": "prisma generate --schema=ai-powered/invoice-intake/prisma/schema.prisma",
+    "db:intake:push": "INTAKE_DATABASE_URL=${INTAKE_DATABASE_URL:-file:./ai-powered/invoice-intake/data/intake.db} prisma db push --schema=ai-powered/invoice-intake/prisma/schema.prisma",
+    "db:intake:migrate": "INTAKE_DATABASE_URL=${INTAKE_DATABASE_URL:-file:./ai-powered/invoice-intake/data/intake.db} prisma migrate deploy --schema=ai-powered/invoice-intake/prisma/schema.prisma",
+    "db:intake:seed": "tsx --env-file=.env ai-powered/invoice-intake/scripts/seed.ts",
+    "intake:retention": "tsx --env-file=.env ai-powered/invoice-intake/scripts/retention.ts",
+    "postinstall": "prisma generate && npm run db:intake:generate",
     "prepare": "husky"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
     "@prisma/adapter-mariadb": "^6.19.3",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
@@ -37,7 +46,14 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "@tailwindcss/postcss": "^4",
+    "@types/node": "^22.19.3",
+    "@types/react": "^19.2.7",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
     "husky": "^9.1.7",

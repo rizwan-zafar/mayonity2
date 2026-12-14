@@ -1,0 +1,1 @@
+export { GET, PATCH } from "@ai-powered/invoice-intake/route-handlers/invoice";
