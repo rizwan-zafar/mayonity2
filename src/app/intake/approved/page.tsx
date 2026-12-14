@@ -2,12 +2,13 @@ export const dynamic = "force-dynamic";
 
 import Link from "next/link";
 import { intakeDb } from "@ai-powered/invoice-intake/db";
+import { ApprovedFlash } from "@ai-powered/invoice-intake/components/ApprovedFlash";
 import { ExportButton } from "@ai-powered/invoice-intake/components/ExportButton";
 
 export default async function ApprovedPage({
   searchParams,
 }: {
-  searchParams: Promise<{ supplier?: string; flagged?: string }>;
+  searchParams: Promise<{ supplier?: string; flagged?: string; just?: string }>;
 }) {
   const sp = await searchParams;
   const supplier = sp.supplier?.trim();
@@ -34,6 +35,7 @@ export default async function ApprovedPage({
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
+      <ApprovedFlash justId={sp.just} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Approved</h1>
         <ExportButton label="Export CSV (not yet exported)" />

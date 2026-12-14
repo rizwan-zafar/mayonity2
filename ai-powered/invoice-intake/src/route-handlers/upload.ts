@@ -18,22 +18,33 @@ export async function POST(req: Request) {
   const ids: string[] = [];
 
   for (const entry of files) {
-    if (!(entry instanceof File)) continue;
-    const buf = Buffer.from(await entry.arrayBuffer());
+    if (typeof entry === "string") continue;
+    const file =
+      entry instanceof File
+        ? entry
+        : entry instanceof Blob
+          ? new File([entry], "upload", { type: entry.type })
+          : null;
+    if (!file) continue;
+    const buf = Buffer.from(await file.arrayBuffer());
     const mime = detectMime(buf);
     if (!mime) {
       return NextResponse.json(
-        { error: `We could not accept "${entry.name}". Use PDF, JPG, or PNG.` },
+        { error: `We could not accept "${file.name}". Use PDF, JPG, or PNG.` },
         { status: 400 },
       );
     }
     try {
-      const id = await processUpload(buf, mime, entry.name);
+      const id = await processUpload(buf, mime, file.name);
       ids.push(id);
     } catch (e) {
-      const msg = e instanceof Error && e.message === "FILE_TOO_LARGE"
-        ? "Each file must be 10 MB or less."
-        : "Upload failed.";
+      const code = e instanceof Error ? e.message : "";
+      const msg =
+        code === "FILE_TOO_LARGE"
+          ? "Each file must be 10 MB or less."
+          : code === "INVALID_TYPE"
+            ? "This file type is not supported."
+            : "Upload failed. If this keeps happening, try another PDF or PNG.";
       return NextResponse.json({ error: msg }, { status: 400 });
     }
   }

@@ -4,7 +4,7 @@ const samples = [
   { file: "sample-1-fake-widgets.pdf", note: "PDF — valid totals" },
   { file: "sample-2-ocean-stationery.pdf", note: "PDF" },
   { file: "sample-3-bad-totals.pdf", note: "PDF — wrong totals (flags)" },
-  { file: "sample-4-catering.jpg", note: "Image" },
+  { file: "sample-4-catering.png", note: "Image (phone-style)" },
   { file: "sample-5-cleaning.png", note: "Image" },
   { file: "sample-6-consulting.pdf", note: "PDF" },
 ];

@@ -1,4 +1,5 @@
 import { Source_Sans_3 } from "next/font/google";
+import { ExtractionModeBanner } from "@ai-powered/invoice-intake/components/ExtractionModeBanner";
 import { IntakeChrome } from "@ai-powered/invoice-intake/components/IntakeChrome";
 import { IntakeNav } from "@ai-powered/invoice-intake/components/IntakeNav";
 
@@ -16,6 +17,7 @@ export default function IntakeLayout({ children }: { children: React.ReactNode }
   return (
     <div className={intakeSans.variable}>
       <IntakeChrome>
+        <ExtractionModeBanner />
         <IntakeNav />
         <div className="pb-12">{children}</div>
       </IntakeChrome>

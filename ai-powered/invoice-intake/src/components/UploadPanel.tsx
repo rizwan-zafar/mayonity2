@@ -56,7 +56,12 @@ export function UploadPanel() {
           />
         </label>
       </div>
-      {busy ? <p className="text-sm text-slate-500">Uploading and reading…</p> : null}
+      {busy ? (
+        <div className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-950">
+          <p className="font-medium">Reading your invoice…</p>
+          <p className="text-xs text-blue-800">Uploading the file, then extracting fields with AI. This usually takes under 15 seconds.</p>
+        </div>
+      ) : null}
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       <p className="text-xs text-slate-500">
         Not legal, tax, or compliance advice. You approve every export.

@@ -4,13 +4,13 @@ Australian supplier invoice intake: AI extraction, rule checks, human approval, 
 
 ## Setup
 
-1. Copy intake vars from [`env.example`](env.example) into the repo root `.env`.
+1. Add intake vars to **repo root** `.env` (see [`.env.example`](../../.env.example) — do not create `.env` inside `ai-powered/`). To run **without marketing MySQL**, set `SKIP_MYSQL=1`.
 2. `npm install`
 3. `npm run db:intake:migrate`
 4. `npm run db:intake:seed` (sample PDFs/images)
 5. `npm run dev` → open `/intake` (open access; set `INTAKE_REQUIRE_AUTH=true` to require login)
 
-Use `EXTRACTION_MODE=mock` for demos and tests without `ANTHROPIC_API_KEY`.
+Use `EXTRACTION_MODE=mock` for CI only. For client demos use real AI — see [`DEMO.md`](DEMO.md).
 
 ## Scripts
 
