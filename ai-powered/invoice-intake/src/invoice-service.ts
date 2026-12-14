@@ -89,13 +89,14 @@ async function finishExtraction(
 ) {
   const settings = await getSettings();
 
-  if (!extracted.ok) {
+  if (extracted.ok === false) {
+    const failureMessage = extracted.error;
     await intakeDb.intakeInvoice.update({
       where: { id: invoiceId },
       data: { status: "extraction_failed" },
     });
-    await logAudit({ invoiceId, action: "extraction_failed", newValue: extracted.error });
-    return { ok: false as const, error: extracted.error };
+    await logAudit({ invoiceId, action: "extraction_failed", newValue: failureMessage });
+    return { ok: false as const, error: failureMessage };
   }
 
   const fields = extractionToInvoice(extracted.data);

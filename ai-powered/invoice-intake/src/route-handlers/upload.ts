@@ -18,14 +18,8 @@ export async function POST(req: Request) {
   const ids: string[] = [];
 
   for (const entry of files) {
-    if (typeof entry === "string") continue;
-    const file =
-      entry instanceof File
-        ? entry
-        : entry instanceof Blob
-          ? new File([entry], "upload", { type: entry.type })
-          : null;
-    if (!file) continue;
+    if (!(entry instanceof File)) continue;
+    const file = entry;
     const buf = Buffer.from(await file.arrayBuffer());
     const mime = detectMime(buf);
     if (!mime) {

@@ -189,7 +189,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/rizwan.zafar/Documents/mayonity2/mayonity2/ai-powered/invoice-intake/src/generated/client",
+      "value": "D:\\Devlopment\\mayonity2\\ai-powered\\invoice-intake\\src\\generated\\client",
       "fromEnvVar": null
     },
     "config": {
@@ -198,12 +198,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "darwin-arm64",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/rizwan.zafar/Documents/mayonity2/mayonity2/ai-powered/invoice-intake/prisma/schema.prisma",
+    "sourceFilePath": "D:\\Devlopment\\mayonity2\\ai-powered\\invoice-intake\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
