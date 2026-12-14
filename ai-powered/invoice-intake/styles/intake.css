@@ -1,0 +1,70 @@
+:root {
+  --intake-navy: #0f1f3d;
+  --intake-amber: #f5a524;
+  --intake-bg: #f4f6fa;
+  --intake-text: #0f1f3d;
+}
+
+body[data-intake-app] header,
+body[data-intake-app] footer,
+body[data-intake-app] .site-chrome,
+body[data-intake-app] a[href="#main"] {
+  display: none !important;
+}
+
+body[data-intake-app] main#main {
+  padding: 0;
+}
+
+.intake-root {
+  min-height: 100vh;
+  background: var(--intake-bg);
+  color: var(--intake-text);
+  font-family: var(--font-intake), system-ui, sans-serif;
+}
+
+.intake-brand {
+  color: var(--intake-navy);
+}
+
+.intake-accent {
+  background: var(--intake-amber);
+  color: #1a1206;
+}
+
+.intake-btn {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.intake-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes intake-row-highlight {
+  from {
+    background-color: #d1fae5;
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.intake-line-row-new {
+  animation: intake-row-highlight 1.6s ease-out;
+}
+
+.intake-callout {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+.intake-card {
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgb(15 31 61 / 6%);
+}

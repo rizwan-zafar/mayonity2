@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@ai-powered/invoice-intake/*": ["./ai-powered/invoice-intake/src/*"]
     }
   }
 }

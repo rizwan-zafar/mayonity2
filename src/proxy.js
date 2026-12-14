@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
+import { intakeMiddleware } from "../ai-powered/invoice-intake/middleware";
 
-export function proxy(request) {
+export async function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith("/intake") || pathname.startsWith("/api/intake")) {
+    return intakeMiddleware(request);
+  }
+
   const isAdmin = pathname.startsWith("/admin");
   const isLogin = pathname.startsWith("/admin/login");
   const session = request.cookies.get("mayonity_session")?.value;
@@ -24,5 +30,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/intake/:path*", "/api/intake/:path*"],
 };

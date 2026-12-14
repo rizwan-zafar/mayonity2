@@ -53,6 +53,9 @@ github_deploy.pub
 /public/uploads/*
 !/public/uploads/.gitkeep
 
+# invoice intake sqlite + uploads
+ai-powered/invoice-intake/data/
+
 # vercel
 .vercel
 

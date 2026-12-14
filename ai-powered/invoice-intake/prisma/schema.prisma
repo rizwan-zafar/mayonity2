@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("INTAKE_DATABASE_URL")
+}
+
+model IntakeFile {
+  id           String          @id @default(cuid())
+  storagePath  String
+  sha256       String          @unique
+  mimeType     String
+  sizeBytes    Int
+  originalName String
+  isSample     Boolean         @default(false)
+  deletedAt    DateTime?
+  createdAt    DateTime        @default(now())
+  invoices     IntakeInvoice[]
+}
+
+model IntakeInvoice {
+  id              String                @id @default(cuid())
+  status          String                @default("uploaded")
+  supplierName    String?
+  supplierAbn     String?
+  invoiceNumber   String?
+  invoiceDate     DateTime?
+  dueDate         DateTime?
+  currency        String?               @default("AUD")
+  lineItems       String                @default("[]")
+  subtotal        Float?
+  gstAmount       Float?
+  total           Float?
+  notes           String?
+  fieldConfidence String                @default("{}")
+  flags           String                @default("[]")
+  fileId          String
+  file            IntakeFile            @relation(fields: [fileId], references: [id])
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  exports         IntakeInvoiceExport[]
+  auditLogs       IntakeAuditLog[]
+
+  @@index([status])
+  @@index([supplierName, invoiceNumber])
+  @@index([invoiceDate])
+}
+
+model IntakeExportBatch {
+  id        String                @id @default(cuid())
+  createdAt DateTime              @default(now())
+  rowCount  Int
+  exports   IntakeInvoiceExport[]
+}
+
+model IntakeInvoiceExport {
+  id        String            @id @default(cuid())
+  invoiceId String
+  batchId   String
+  invoice   IntakeInvoice     @relation(fields: [invoiceId], references: [id])
+  batch     IntakeExportBatch @relation(fields: [batchId], references: [id])
+  createdAt DateTime          @default(now())
+
+  @@index([invoiceId])
+  @@index([batchId])
+}
+
+model IntakeAuditLog {
+  id        String         @id @default(cuid())
+  invoiceId String?
+  invoice   IntakeInvoice? @relation(fields: [invoiceId], references: [id])
+  actor     String
+  action    String
+  field     String?
+  oldValue  String?
+  newValue  String?
+  createdAt DateTime       @default(now())
+
+  @@index([invoiceId])
+  @@index([createdAt])
+}
+
+model IntakeSetting {
+  id                  Int    @id @default(1)
+  defaultAccountCode  String @default("400")
+  defaultTaxType      String @default("GST on Expenses")
+  gstRate             Float  @default(0.1)
+  confidenceThreshold Float  @default(0.8)
+  csvPreset           String @default("generic")
+  csvDateFormat       String @default("YYYY-MM-DD")
+  csvColumnMap        String @default("{}")
+  retentionDays       Int    @default(90)
+}

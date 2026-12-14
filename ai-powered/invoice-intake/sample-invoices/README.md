@@ -1,0 +1,1 @@
+Fictional demo suppliers only — not real businesses. Used for sales demos and acceptance tests.
