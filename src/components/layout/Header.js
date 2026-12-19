@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/layout/Logo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -18,7 +18,12 @@ const links = [
 export function Header({ services = [] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobilePath, setMobilePath] = useState("");
+  const open = useMemo(
+    () => mobileOpen && mobilePath === pathname,
+    [mobileOpen, mobilePath, pathname],
+  );
   const isAdmin = pathname?.startsWith("/admin");
 
   useEffect(() => {
@@ -27,10 +32,6 @@ export function Header({ services = [] }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   if (isAdmin) return null;
 
@@ -65,7 +66,14 @@ export function Header({ services = [] }) {
           className="grid h-10 w-10 place-items-center rounded-full border border-white/10 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (open) {
+              setMobileOpen(false);
+              return;
+            }
+            setMobilePath(pathname);
+            setMobileOpen(true);
+          }}
         >
           <span className="sr-only">Menu</span>
           <span className="flex w-4 flex-col gap-1.5">

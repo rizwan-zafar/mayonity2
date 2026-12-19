@@ -31,7 +31,28 @@ function fmtDate(d: string | null) {
   return d.slice(0, 10);
 }
 
-export function ReviewClient({
+function parseFlags(raw: string) {
+  try {
+    return JSON.parse(raw || "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function ReviewClient(props: {
+  invoice: Invoice;
+  nextId: string | null;
+  gstRate?: number;
+  canReExtract?: boolean;
+  extractionError?: string | null;
+}) {
+  const { invoice } = props;
+  return (
+    <ReviewClientForm key={`${invoice.id}-${invoice.updatedAt}`} {...props} />
+  );
+}
+
+function ReviewClientForm({
   invoice,
   nextId,
   gstRate = 0.1,
@@ -58,54 +79,15 @@ export function ReviewClient({
     total: invoice.total ?? "",
     notes: invoice.notes ?? "",
   });
-  const [flags, setFlags] = useState<{ message: string; severity: string; open: boolean }[]>([]);
+  const [flags, setFlags] = useState<{ message: string; severity: string; open: boolean }[]>(() =>
+    parseFlags(invoice.flags),
+  );
   const [ack, setAck] = useState(false);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
   const [reExtracting, setReExtracting] = useState(false);
   const [actionBusy, setActionBusy] = useState<"approve" | "hold" | "reject" | null>(null);
   const [status, setStatusLocal] = useState(invoice.status);
-
-  useEffect(() => {
-    setStatusLocal(invoice.status);
-  }, [invoice.status, invoice.updatedAt]);
-
-  useEffect(() => {
-    try {
-      setFlags(JSON.parse(invoice.flags || "[]"));
-    } catch {
-      setFlags([]);
-    }
-  }, [invoice.flags]);
-
-  useEffect(() => {
-    setLineItems(parseLineItems(invoice.lineItems));
-    setForm({
-      supplierName: invoice.supplierName ?? "",
-      supplierAbn: invoice.supplierAbn ?? "",
-      invoiceNumber: invoice.invoiceNumber ?? "",
-      invoiceDate: fmtDate(invoice.invoiceDate),
-      dueDate: fmtDate(invoice.dueDate),
-      currency: invoice.currency ?? "AUD",
-      subtotal: invoice.subtotal ?? "",
-      gstAmount: invoice.gstAmount ?? "",
-      total: invoice.total ?? "",
-      notes: invoice.notes ?? "",
-    });
-  }, [
-    invoice.updatedAt,
-    invoice.lineItems,
-    invoice.supplierName,
-    invoice.supplierAbn,
-    invoice.invoiceNumber,
-    invoice.invoiceDate,
-    invoice.dueDate,
-    invoice.currency,
-    invoice.subtotal,
-    invoice.gstAmount,
-    invoice.total,
-    invoice.notes,
-  ]);
 
   const onLineItemsChange = useCallback(
     (items: LineItemRow[]) => {

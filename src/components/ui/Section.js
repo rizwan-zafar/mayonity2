@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
 export function Reveal({ children, className = "", delay = 0 }) {
@@ -54,9 +55,9 @@ export function CtaBand({
         <div className="relative">
           <h2 className="display section-title max-w-3xl">{title}</h2>
           <p className="mt-5 max-w-xl body-copy">{copy}</p>
-          <a href="/contact" className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-medium text-black">
+          <Link href="/contact" className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-medium text-black">
             {ctaLabel}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

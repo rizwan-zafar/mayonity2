@@ -1,17 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+function subscribeCursorCapability(onChange) {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  fine.addEventListener("change", onChange);
+  motion.addEventListener("change", onChange);
+  return () => {
+    fine.removeEventListener("change", onChange);
+    motion.removeEventListener("change", onChange);
+  };
+}
+
+function getCursorCapability() {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return fine && motion;
+}
 
 export function CustomCursor() {
   const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(subscribeCursorCapability, getCursorCapability, () => false);
   const [hover, setHover] = useState(false);
 
   useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || !motion) return;
-    setEnabled(true);
+    if (!enabled) return;
 
     const move = (event) => setPos({ x: event.clientX, y: event.clientY });
     const over = (event) => {
@@ -24,7 +38,7 @@ export function CustomCursor() {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerover", over);
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 

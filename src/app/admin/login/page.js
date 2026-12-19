@@ -1,18 +1,28 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { formDataForAction } from "@/lib/submitServerAction";
 import { loginAction } from "@/app/actions/admin";
 import { PasswordField } from "@/components/admin/PasswordField";
 import { Logo } from "@/components/layout/Logo";
 
+function LoginEmailField({ defaultEmail }) {
+  const [email, setEmail] = useState(defaultEmail ?? "");
+
+  return (
+    <input
+      name="email"
+      type="email"
+      required
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      className="rounded-xl border border-white/10 bg-white/5 px-3 py-2"
+    />
+  );
+}
+
 export default function AdminLoginPage() {
   const [state, action, pending] = useActionState(loginAction, { error: "" });
-  const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    if (state?.email) setEmail(state.email);
-  }, [state]);
 
   return (
     <section className="flex min-h-screen flex-col items-center justify-center px-5 py-10">
@@ -30,14 +40,7 @@ export default function AdminLoginPage() {
         <p className="mt-2 text-sm text-muted">Authorized operators only.</p>
         <label className="mt-8 grid gap-2 text-sm">
           Email
-          <input
-            name="email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="rounded-xl border border-white/10 bg-white/5 px-3 py-2"
-          />
+          <LoginEmailField key={state?.email ?? "initial"} defaultEmail={state?.email} />
         </label>
         <label className="mt-4 grid gap-2 text-sm">
           Password
