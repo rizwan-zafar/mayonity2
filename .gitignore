@@ -55,6 +55,10 @@ github_deploy.pub
 
 # invoice intake sqlite + uploads
 ai-powered/invoice-intake/data/
+*.tmp*
+ai-powered/invoice-intake/src/generated/
+*.dll.node
+*.dylib.node
 
 # vercel
 .vercel
