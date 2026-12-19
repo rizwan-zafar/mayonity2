@@ -62,6 +62,17 @@ export const getServiceBySlug = cache(async (slug) => {
   });
 });
 
+export const getPortfoliosBySlugs = cache(async (slugs) => {
+  if (skipDbForBuild()) return [];
+  const ordered = [...new Set(slugs.map((slug) => String(slug || "").trim()).filter(Boolean))];
+  if (!ordered.length) return [];
+  const rows = await prisma.portfolio.findMany({
+    where: { slug: { in: ordered }, status: "published" },
+  });
+  const bySlug = Object.fromEntries(rows.map((row) => [row.slug, row]));
+  return ordered.map((slug) => bySlug[slug]).filter(Boolean);
+});
+
 export const getPublishedPortfolio = cache(async () => {
   if (skipDbForBuild()) return [];
   return prisma.portfolio.findMany({

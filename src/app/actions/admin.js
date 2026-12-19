@@ -15,6 +15,7 @@ import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { readingTimeFrom, slugify } from "@/lib/utils";
 import { isReservedLocationSlug } from "@/lib/locations";
 import { revalidatePath } from "next/cache";
+import { pageContentFromForm } from "@/lib/web-development-page-content";
 
 function jsonList(value) {
   return JSON.stringify(
@@ -55,7 +56,34 @@ function revalidatePortfolio(slug) {
 
 function revalidateService(slug) {
   revalidatePath("/services");
+  revalidatePath("/sitemap.xml");
   if (slug) revalidatePath(`/services/${slug}`);
+}
+
+function validateCustomPageContent(content) {
+  const required = [
+    ["heroText", "Hero headline"],
+    ["introLine", "Hero intro"],
+    ["cardsHeading", "Cards section heading"],
+    ["cardsIntro", "Cards section intro"],
+    ["outgrowHeading", "Outgrow section heading"],
+    ["outgrowText", "Outgrow section body"],
+    ["outgrowClosing", "Outgrow closing line"],
+    ["stepsHeading", "Steps section heading"],
+    ["offShelfHeading", "Off-the-shelf heading"],
+    ["offShelfText", "Off-the-shelf intro"],
+    ["offShelfClosing", "Off-the-shelf closing"],
+    ["ctaHeading", "CTA heading"],
+    ["ctaText", "CTA text"],
+  ];
+  for (const [key, label] of required) {
+    if (!content[key]?.trim()) {
+      return label;
+    }
+  }
+  if (!content.cards.length) return "At least one card (title | text)";
+  if (!content.steps.length) return "At least one step (title | text)";
+  return null;
 }
 
 export async function loginAction(prev, formData) {
@@ -103,6 +131,16 @@ export async function saveService(formData) {
   await guard();
   const id = Number(formData.get("id") || 0);
   const name = String(formData.get("name") || "");
+  const useCustomPageLayout = formData.get("useCustomPageLayout") === "on";
+  let pageContent = null;
+  if (useCustomPageLayout) {
+    const content = pageContentFromForm(formData);
+    const invalid = validateCustomPageContent(content);
+    if (invalid) {
+      redirect(`/admin/services/${id || "new"}?error=${encodeURIComponent(`Page content: ${invalid} is required.`)}`);
+    }
+    pageContent = content;
+  }
   const data = {
     name,
     slug: slugify(formData.get("slug") || name),
@@ -119,6 +157,8 @@ export async function saveService(formData) {
     benefits: jsonList(formData.get("benefits")),
     features: jsonList(formData.get("features")),
     faqs: faqsFromForm(formData),
+    useCustomPageLayout,
+    pageContent,
     icon: String(formData.get("icon") || "spark"),
     image: String(formData.get("image") || "") || null,
     category: String(formData.get("category") || "Web"),

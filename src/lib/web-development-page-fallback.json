@@ -1,0 +1,134 @@
+{
+  "pageContent": {
+    "heroText": "Custom Web Applications & Business Software",
+    "introLine": "We build custom web applications, internal business tools, customer portals, and SaaS platforms that help businesses replace manual processes, connect their systems, and operate more efficiently.",
+    "cardsHeading": "Software Built Around Your Business",
+    "cardsIntro": "Custom software for businesses that need more than an off-the-shelf website or SaaS product.",
+    "cards": [
+      {
+        "title": "Internal Business Tools",
+        "text": "Custom systems for managing operations, workflows, data, and teams."
+      },
+      {
+        "title": "Customer Portals",
+        "text": "Secure portals where customers can access information, submit requests, track activity, and manage their accounts."
+      },
+      {
+        "title": "SaaS Applications",
+        "text": "Scalable web applications built around your business model and customer needs."
+      },
+      {
+        "title": "Business Dashboards",
+        "text": "Centralized dashboards that bring operational data together and make it easier to monitor and manage your business."
+      },
+      {
+        "title": "API & System Integrations",
+        "text": "Connect existing platforms, databases, CRMs, payment systems, and third-party services."
+      },
+      {
+        "title": "Workflow Automation",
+        "text": "Replace repetitive manual processes with software-driven workflows."
+      }
+    ],
+    "outgrowHeading": "When Your Business Outgrows Manual Processes",
+    "outgrowText": "Your business may have grown, but the way you manage it may not have. Spreadsheets, disconnected systems, repetitive tasks, and software that does not fit your workflow can slow your team down.",
+    "outgrowBullets": [
+      "Too much work handled manually",
+      "Information spread across different systems",
+      "Existing software does not fit the way the business operates",
+      "Teams rely on spreadsheets, emails, and disconnected tools"
+    ],
+    "outgrowClosing": "We turn these processes into software built around how your business actually works.",
+    "stepsHeading": "From Business Problem to Working Software",
+    "steps": [
+      {
+        "title": "Understand",
+        "text": "We understand your business, users, workflow, and requirements."
+      },
+      {
+        "title": "Plan",
+        "text": "We define the solution, architecture, and development scope."
+      },
+      {
+        "title": "Build",
+        "text": "We develop, test, and refine the application with regular feedback."
+      },
+      {
+        "title": "Launch & Improve",
+        "text": "We deploy the product and continue improving it as your business evolves."
+      }
+    ],
+    "offShelfHeading": "When Off-the-Shelf Software Isn't Enough",
+    "offShelfText": "Generic software works well until your business has requirements that do not fit the standard workflow.",
+    "offShelfBullets": [
+      "Unique business workflows",
+      "Multiple systems that need integration",
+      "Growing operational complexity",
+      "Specific customer or employee requirements",
+      "Processes that cannot be handled effectively by generic SaaS products"
+    ],
+    "offShelfClosing": "Custom software gives your business the flexibility to build around its actual processes instead of forcing those processes into someone else's system.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Node.js",
+      "MySQL",
+      "Prisma",
+      "APIs",
+      "Third-party integrations"
+    ],
+    "capabilities": [
+      "App Router",
+      "CMS integrations",
+      "Authentication",
+      "Customer portals",
+      "Dashboards",
+      "API platforms",
+      "Database-driven applications",
+      "Third-party integrations"
+    ],
+    "audiences": [
+      "Operations-heavy businesses",
+      "Professional services",
+      "Ecommerce businesses",
+      "Contractors and construction businesses",
+      "Startups building SaaS products",
+      "Businesses replacing spreadsheets and manual workflows"
+    ],
+    "priceNote": "",
+    "priceLinks": [],
+    "caseStudies": [
+      { "portfolioSlug": "moneyright-smart" },
+      { "portfolioSlug": "orbit-cms" },
+      { "portfolioSlug": "mayonity-website" }
+    ],
+    "ctaHeading": "Have a Business Process That Could Work Better?",
+    "ctaText": "Tell us what you're trying to improve. We'll discuss the problem, understand your requirements, and explore whether custom software is the right solution."
+  },
+  "faqs": [
+    {
+      "question": "How much does custom web application development cost?",
+      "answer": "It depends on the scope: number of users, workflows, integrations, and whether we are starting fresh or extending an existing system. After a short conversation we can outline a realistic range and what would move the cost up or down."
+    },
+    {
+      "question": "How long does it take to build a custom web application?",
+      "answer": "A focused first version often takes a few months. Larger platforms, migrations, or multi-system integrations take longer. We plan in stages so you can start using the software before every possible feature exists."
+    },
+    {
+      "question": "Can you integrate our existing systems and APIs?",
+      "answer": "Yes. We regularly connect web applications to existing databases, CRMs, payment providers, and third-party APIs so your team is not re-entering the same information in two places."
+    },
+    {
+      "question": "Can you work with an existing application?",
+      "answer": "Yes. We can review what you already have, improve it, or replace only the parts that are holding the business back. We do not assume a full rebuild is the right first step."
+    },
+    {
+      "question": "Do you provide ongoing maintenance and support?",
+      "answer": "Yes. After launch we can stay involved for fixes, small improvements, and the next set of workflows as the business changes."
+    },
+    {
+      "question": "What technologies do you use?",
+      "answer": "We typically build with Next.js, React, Node.js, MySQL, Prisma, and APIs, plus the third-party services your operations already rely on. We choose the simplest stack that can still grow with you."
+    }
+  ]
+}

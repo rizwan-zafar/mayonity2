@@ -8,6 +8,7 @@ import { ServiceFaqEditor } from "@/components/admin/ServiceFaqEditor";
 import { AdminSubmitButton } from "@/components/admin/AdminSubmitButton";
 import { AdminFormPendingOverlay } from "@/components/admin/AdminFormPendingOverlay";
 import { parseJson } from "@/lib/utils";
+import { ServicePageContentFields } from "@/components/admin/ServicePageContentFields";
 
 function parseServiceFaqs(value) {
   const items = parseJson(value, []);
@@ -22,6 +23,8 @@ export default async function ServiceFormPage({ params }) {
   const { id } = await params;
   const item = id === "new" ? null : await prisma.service.findUnique({ where: { id: Number(id) } });
   const lines = (value) => parseJson(value, []).join("\n");
+  const showPageContent =
+    item?.useCustomPageLayout || item?.slug === "web-development" || item?.pageContent != null;
 
   return (
     <form action={saveService} className="relative grid max-w-3xl gap-4">
@@ -56,6 +59,11 @@ export default async function ServiceFormPage({ params }) {
       <Field label="Benefits" name="benefits" defaultValue={lines(item?.benefits)} textarea />
       <Field label="Features" name="features" defaultValue={lines(item?.features)} textarea />
       <ServiceFaqEditor defaultItems={parseServiceFaqs(item?.faqs)} />
+      <ServicePageContentFields
+        pageContent={item?.pageContent}
+        useCustomPageLayout={item?.useCustomPageLayout || item?.slug === "web-development"}
+        show={showPageContent}
+      />
       <AdminSubmitButton pendingLabel="Saving…">Save</AdminSubmitButton>
       <AdminFormPendingOverlay />
     </form>

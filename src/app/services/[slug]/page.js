@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/ui/Section";
-import { getActiveServices, getServiceBySlug, getSettings } from "@/lib/data";
+import { getActiveServices, getPortfoliosBySlugs, getServiceBySlug, getSettings } from "@/lib/data";
 import { parseJson } from "@/lib/utils";
+import { resolveWebDevelopmentPageContent } from "@/lib/web-development-page-content";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo";
 import { buildServiceMetadata } from "@/lib/service-metadata";
 import { AppDevelopmentPage } from "./AppDevelopmentPage";
@@ -47,10 +48,18 @@ export default async function ServiceDetailPage({ params }) {
   const schema = <ServiceSchema service={service} settings={settings} />;
 
   if (slug === "web-development") {
+    let webDevProjects = service.portfolios;
+    if (service.pageContent != null) {
+      const pageContent = resolveWebDevelopmentPageContent(service);
+      const caseSlugs = (pageContent.caseStudies || []).map((item) => item.portfolioSlug).filter(Boolean);
+      if (caseSlugs.length) {
+        webDevProjects = await getPortfoliosBySlugs(caseSlugs);
+      }
+    }
     return (
       <>
         {schema}
-        <WebDevelopmentPage service={service} />
+        <WebDevelopmentPage service={service} projects={webDevProjects} />
       </>
     );
   }

@@ -52,6 +52,21 @@ ALTER TABLE `Portfolio`
 
 
 -- -----------------------------------------------------------------------------
+-- 3b) REQUIRED — Service custom page content (run once)
+--     Status: [ ] not run
+-- -----------------------------------------------------------------------------
+
+-- CHECK (optional):
+-- SHOW COLUMNS FROM `Service` LIKE 'pageContent';
+
+-- ALTER TABLE `Service`
+--   ADD COLUMN `useCustomPageLayout` BOOLEAN NOT NULL DEFAULT false AFTER `faqs`,
+--   ADD COLUMN `pageContent` JSON NULL AFTER `useCustomPageLayout`;
+
+-- After deploy, run: node scripts/seed-web-development-page-content.js
+
+
+-- -----------------------------------------------------------------------------
 -- 3) REQUIRED — Service FAQs column (run once)
 --    Status: [ ] not run
 -- -----------------------------------------------------------------------------

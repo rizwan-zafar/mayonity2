@@ -36,6 +36,8 @@ model Service {
   benefits     String      @db.Text
   features     String      @db.Text
   faqs         String      @default("[]") @db.Text
+  useCustomPageLayout Boolean   @default(false)
+  pageContent  Json?
   icon         String      @default("spark")
   image        String?
   category     String      @default("Web")
