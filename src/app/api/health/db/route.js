@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { getSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -23,11 +24,18 @@ function dbHint() {
 }
 
 export async function GET() {
-  const hint = dbHint();
+  const session = await getSession();
+  const isAdmin = Boolean(session);
 
+  let dbOk = false;
   try {
     await prisma.$queryRaw`SELECT 1`;
+    dbOk = true;
   } catch (error) {
+    if (!isAdmin) {
+      return NextResponse.json({ ok: false }, { status: 503 });
+    }
+    const hint = dbHint();
     return NextResponse.json(
       {
         ok: false,
@@ -42,6 +50,11 @@ export async function GET() {
     );
   }
 
+  if (!isAdmin) {
+    return NextResponse.json({ ok: true }, { status: 200 });
+  }
+
+  const hint = dbHint();
   try {
     const userCount = await prisma.user.count();
     return NextResponse.json({
