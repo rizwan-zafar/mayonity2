@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
+import { formDataForAction } from "@/lib/submitServerAction";
 import { subscribeNewsletter } from "@/app/actions/public";
 
 const initial = { ok: false, error: "", message: "" };
@@ -9,7 +10,15 @@ export function NewsletterForm() {
   const [state, action, pending] = useActionState(subscribeNewsletter, initial);
 
   return (
-    <form action={action} className="mt-8 max-w-sm">
+    <form
+      action={action}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = formDataForAction(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+      className="mt-8 max-w-sm"
+    >
       <label htmlFor="newsletter-email" className="font-mono text-xs uppercase tracking-[0.22em] text-muted">
         Newsletter
       </label>

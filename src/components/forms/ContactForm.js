@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
+import { formDataForAction } from "@/lib/submitServerAction";
 import { ChevronDown } from "lucide-react";
 import { submitContact } from "@/app/actions/public";
 import { getReferrerPath, getSourcePath, trackEvent } from "@/lib/trackEvent";
@@ -142,7 +143,16 @@ export function ContactForm({
   }
 
   return (
-    <form ref={formRef} action={action} className="glass grid gap-5 rounded-[1.8rem] p-6 md:p-8">
+    <form
+      ref={formRef}
+      action={action}
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = formDataForAction(e.currentTarget);
+        startTransition(() => action(fd));
+      }}
+      className="glass grid gap-5 rounded-[1.8rem] p-6 md:p-8"
+    >
       <input type="text" name="website_url" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Name" name="name" required error={state.fieldErrors?.name} value={draft.name} onChange={set("name")} />
