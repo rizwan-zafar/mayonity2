@@ -12,7 +12,17 @@ export function rateLimit(key, limit = 5, windowMs = 60 * 60 * 1000) {
 }
 
 export function getClientIp(headersList) {
+  const cf = headersList.get("cf-connecting-ip");
+  if (cf) return cf.trim();
+
+  const real = headersList.get("x-real-ip");
+  if (real) return real.trim();
+
   const forwarded = headersList.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return headersList.get("x-real-ip") || "unknown";
+  if (forwarded) {
+    const parts = forwarded.split(",").map((p) => p.trim()).filter(Boolean);
+    if (parts.length) return parts[parts.length - 1];
+  }
+
+  return "unknown";
 }
