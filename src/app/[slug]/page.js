@@ -17,6 +17,7 @@ import {
   locationServiceJsonLd,
 } from "@/lib/seo";
 import { CtaBand } from "@/components/ui/Section";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { parseJson, splitParagraphs } from "@/lib/utils";
 import { COST_GUIDE_LINKS } from "@/lib/cost-guide-links";
 import { APP_COST_GUIDE_LINKS, MVP_SINGAPORE_SLUG } from "@/lib/app-cost-guide-links";
@@ -139,10 +140,12 @@ export default async function LocationPage({ params }) {
                   className="group block overflow-hidden rounded-[1.5rem] border border-white/10"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-white/5">
-                    <img
+                    <SiteImage
                       src={project.image}
                       alt={project.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
                   <div className="p-5">

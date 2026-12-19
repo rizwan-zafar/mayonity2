@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 async function uploadFile(file) {
   const data = new FormData();
@@ -61,7 +62,9 @@ export function UploadField({ label, name, defaultValue = "", required = false }
         }`}
       >
         {url ? (
-          <img src={url} alt="" className="mx-auto max-h-56 w-full rounded-xl object-cover" />
+          <div className="relative mx-auto h-56 w-full">
+            <SiteImage src={url} alt="" fill className="rounded-xl object-cover" sizes="(max-width: 768px) 100vw, 400px" />
+          </div>
         ) : (
           <span className="block text-center text-muted">
             Click or drop an image to upload
@@ -150,8 +153,8 @@ export function GalleryUpload({ name = "gallery", defaultItems = [] }) {
       ))}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {items.map((url) => (
-          <div key={url} className="relative overflow-hidden rounded-xl border border-white/10">
-            <img src={url} alt="" className="aspect-video w-full object-cover" />
+          <div key={url} className="relative aspect-video overflow-hidden rounded-xl border border-white/10">
+            <SiteImage src={url} alt="" fill className="object-cover" sizes="200px" />
             <button
               type="button"
               className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-1 text-xs"

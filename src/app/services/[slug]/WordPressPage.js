@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GhostButton, MagneticButton } from "@/components/ui/MagneticButton";
 import { parseJson } from "@/lib/utils";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { JsonLd, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 
 const useCases = [
@@ -180,11 +181,13 @@ function ProjectCard({ project }) {
 
   return (
     <article className="overflow-hidden rounded-[1.6rem] border border-white/10 md:grid md:grid-cols-[0.9fr_1.1fr]">
-      <Link href={`/portfolio/${project.slug}`} className="block overflow-hidden bg-white/5">
-        <img
+      <Link href={`/portfolio/${project.slug}`} className="relative block h-full min-h-48 overflow-hidden bg-white/5">
+        <SiteImage
           src={project.image}
           alt={`${project.name} project preview`}
-          className="aspect-video h-full w-full object-cover md:aspect-auto"
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 45vw"
         />
       </Link>
       <div className="p-6 md:p-8">
