@@ -144,10 +144,15 @@ jobs:
           # Only this app's `node server.js` processes (other sites on the same
           # Linux user run the same command from their own folder).
           APP_REAL="$(readlink -f "$APP")"
+          # Always returns 0: with `set -e -o pipefail` a "no match" status here would
+          # silently abort the deploy while the app is between two restarts.
           app_pids() {
             for p in $(pgrep -u "$(id -un)" -f '^node server.js' || true); do
-              [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null || true)" = "$APP_REAL" ] && echo "$p"
+              if [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null || true)" = "$APP_REAL" ]; then
+                echo "$p"
+              fi
             done
+            return 0
           }
           OLD_PIDS="$(app_pids | tr '\n' ' ')"
           [ -n "$OLD_PIDS" ] && kill -TERM $OLD_PIDS || true

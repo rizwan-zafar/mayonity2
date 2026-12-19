@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { jwtVerify } from "jose";
 import { intakeMiddleware } from "../ai-powered/invoice-intake/middleware";
 
 export async function proxy(request) {
@@ -12,18 +13,32 @@ export async function proxy(request) {
   const isLogin = pathname.startsWith("/admin/login");
   const session = request.cookies.get("mayonity_session")?.value;
 
-  if (isAdmin && !isLogin && !session) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
-    url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
+  if (isAdmin && !isLogin) {
+    let validSession = false;
+    if (session) {
+      try {
+        await jwtVerify(session, new TextEncoder().encode(process.env.AUTH_SECRET));
+        validSession = true;
+      } catch {
+        validSession = false;
+      }
+    }
+    if (!validSession) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
   }
 
   if (isLogin && session) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin";
-    url.search = "";
-    return NextResponse.redirect(url);
+    try {
+      await jwtVerify(session, new TextEncoder().encode(process.env.AUTH_SECRET));
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin";
+      url.search = "";
+      return NextResponse.redirect(url);
+    } catch {}
   }
 
   return NextResponse.next();
