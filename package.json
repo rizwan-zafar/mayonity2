@@ -7,6 +7,7 @@
     "build": "prisma generate && npm run db:intake:generate && next build",
     "start": "node server.js",
     "lint": "eslint",
+    "check": "npm run lint && tsc --noEmit",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
     "db:studio": "prisma studio",
