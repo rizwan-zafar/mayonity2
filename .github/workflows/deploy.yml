@@ -1,4 +1,18 @@
-name: Deploy to cPanel
+name: Deploy to CreemHost
+
+# Builds on GitHub, uploads the finished release to the CreemHost server
+# over SSH, swaps it in and restarts the app. The server builds nothing.
+#
+# Required GitHub secrets:
+#   CPANEL_HOST       uk1.mycloudhostingpanel.com
+#   CPANEL_USERNAME   mayonity
+#   CPANEL_PORT       22
+#   CPANEL_APP_PATH   /home/mayonity/sites/mayonity.com/app
+#   CPANEL_SSH_KEY    private key (its .pub is already added in CreemHost -> Terminal & SSH -> SSH details)
+#   ENV_NEXT_PUBLIC_SITE_URL  https://mayonity.com   (baked into the build)
+# Optional: CPANEL_SSH_PASSPHRASE, ENV_AUTH_SECRET, ENV_DATABASE_URL
+# The server keeps its own .env (database, secrets, SMTP); this workflow never overwrites it.
+# Database tables are NOT changed by a deploy (run `npx prisma db push` on the server).
 
 on:
   push:
@@ -6,7 +20,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: cpanel-production
+  group: creemhost-mayonity
   cancel-in-progress: false
 
 jobs:
@@ -17,41 +31,23 @@ jobs:
       CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
       CPANEL_PORT: ${{ secrets.CPANEL_PORT || 22 }}
       CPANEL_APP_PATH: ${{ secrets.CPANEL_APP_PATH }}
-      CPANEL_NODEVENV: ${{ secrets.CPANEL_NODEVENV }}
       CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
       CPANEL_SSH_PASSPHRASE: ${{ secrets.CPANEL_SSH_PASSPHRASE }}
-      ENV_DATABASE_URL: ${{ secrets.ENV_DATABASE_URL }}
-      ENV_AUTH_SECRET: ${{ secrets.ENV_AUTH_SECRET }}
       ENV_NEXT_PUBLIC_SITE_URL: ${{ secrets.ENV_NEXT_PUBLIC_SITE_URL }}
-      ENV_NEXT_PUBLIC_GA_ID: ${{ secrets.ENV_NEXT_PUBLIC_GA_ID }}
-      ENV_SMTP_HOST: ${{ secrets.ENV_SMTP_HOST }}
-      ENV_SMTP_PORT: ${{ secrets.ENV_SMTP_PORT }}
-      ENV_SMTP_USER: ${{ secrets.ENV_SMTP_USER }}
-      ENV_SMTP_PASS: ${{ secrets.ENV_SMTP_PASS }}
-      ENV_SMTP_FROM: ${{ secrets.ENV_SMTP_FROM }}
-      ENV_SMTP_SECURE: ${{ secrets.ENV_SMTP_SECURE }}
-      ENV_SMTP_TLS_REJECT_UNAUTHORIZED: ${{ secrets.ENV_SMTP_TLS_REJECT_UNAUTHORIZED }}
     steps:
       - name: Check required secrets
         run: |
           missing=0
-          for key in CPANEL_HOST CPANEL_USERNAME CPANEL_SSH_KEY CPANEL_APP_PATH CPANEL_NODEVENV ENV_DATABASE_URL ENV_AUTH_SECRET ENV_NEXT_PUBLIC_SITE_URL; do
+          for key in CPANEL_HOST CPANEL_USERNAME CPANEL_SSH_KEY CPANEL_APP_PATH ENV_NEXT_PUBLIC_SITE_URL; do
             if [ -z "${!key}" ]; then
               echo "Missing GitHub secret: $key"
               missing=1
             fi
           done
-          if [ "$missing" -ne 0 ]; then
-            echo "Add secrets in GitHub → Settings → Secrets and variables → Actions"
-            exit 1
-          fi
+          [ "$missing" -eq 0 ] || exit 1
           case "$CPANEL_APP_PATH" in
             /home/*) ;;
-            *)
-              echo "CPANEL_APP_PATH must be the full cPanel folder, e.g. /home/mayonity/subdomains/mayonity"
-              echo "A path like /subdomains/... is at the server root and mkdir will fail with Permission denied."
-              exit 1
-              ;;
+            *) echo "CPANEL_APP_PATH must be a full path like /home/mayonity/sites/mayonity.com/app"; exit 1 ;;
           esac
 
       - name: Checkout
@@ -60,18 +56,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install and build on GitHub
         env:
-          DATABASE_URL: ${{ secrets.ENV_DATABASE_URL }}
-          AUTH_SECRET: ${{ secrets.ENV_AUTH_SECRET }}
+          # The build never talks to the database; placeholders are enough.
+          DATABASE_URL: ${{ secrets.ENV_DATABASE_URL || 'mysql://build:build@127.0.0.1:3306/build' }}
+          AUTH_SECRET: ${{ secrets.ENV_AUTH_SECRET || 'build-only-secret-not-used-in-production-0000' }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.ENV_NEXT_PUBLIC_SITE_URL }}
           SKIP_DB_BUILD: "1"
+          CHECKPOINT_DISABLE: "1"
+          HUSKY: "0"
         run: |
-          npm ci
-          npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > prisma/deploy.sql
+          npm ci --no-audit --no-fund
           NODE_ENV=production npm run build
 
       - name: Pack release
@@ -79,95 +77,94 @@ jobs:
           tar \
             --exclude='./.git' \
             --exclude='./.github' \
+            --exclude='./.husky' \
             --exclude='./.env' \
             --exclude='./public/uploads' \
+            --exclude='./ai-powered/invoice-intake/data' \
             --exclude='./sshkey' \
             --exclude='./sshkey.pub' \
+            --exclude='./.next/cache' \
             -czf "$RUNNER_TEMP/mayonity-release.tar.gz" .
-          cp "$RUNNER_TEMP/mayonity-release.tar.gz" "$GITHUB_WORKSPACE/mayonity-release.tar.gz"
-          ls -lh "$GITHUB_WORKSPACE/mayonity-release.tar.gz"
+          ls -lh "$RUNNER_TEMP/mayonity-release.tar.gz"
 
-      - name: Upload and finish on cPanel
+      - name: Prepare SSH key
         run: |
           set -euo pipefail
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-
-          printf '%s\n' "${CPANEL_SSH_KEY//$'\r'/}" > ~/.ssh/cpanel_deploy
-          chmod 600 ~/.ssh/cpanel_deploy
-
-          if ! grep -q "BEGIN .*PRIVATE KEY" ~/.ssh/cpanel_deploy; then
-            echo "CPANEL_SSH_KEY is not a private key."
-            echo "Paste the PRIVATE key (starts with -----BEGIN OPENSSH PRIVATE KEY-----), not the .pub file."
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "${CPANEL_SSH_KEY//$'\r'/}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if ! grep -q "BEGIN .*PRIVATE KEY" ~/.ssh/deploy_key; then
+            echo "CPANEL_SSH_KEY must be the PRIVATE key, not the .pub file."
             exit 1
           fi
-
-          if ! ssh-keygen -y -P "" -f ~/.ssh/cpanel_deploy >/dev/null 2>&1; then
+          if ! ssh-keygen -y -P "" -f ~/.ssh/deploy_key >/dev/null 2>&1; then
             if [ -z "${CPANEL_SSH_PASSPHRASE:-}" ]; then
-              echo "This private key is locked with a passphrase (cPanel required Password / Re-type Password)."
-              echo "Add GitHub secret CPANEL_SSH_PASSPHRASE with that same password, then re-run the workflow."
+              echo "The key has a passphrase. Add it as secret CPANEL_SSH_PASSPHRASE."
               exit 1
             fi
-            echo "Unlocking passphrase-protected SSH key..."
-            if ! ssh-keygen -p -P "$CPANEL_SSH_PASSPHRASE" -N "" -f ~/.ssh/cpanel_deploy; then
-              echo "Could not unlock the key. CPANEL_SSH_PASSPHRASE does not match, or the key was pasted incorrectly."
-              exit 1
-            fi
+            ssh-keygen -p -P "$CPANEL_SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null
           fi
+          echo "Key fingerprint: $(ssh-keygen -lf ~/.ssh/deploy_key)"
 
-          if ! ssh-keygen -y -P "" -f ~/.ssh/cpanel_deploy >/dev/null; then
-            echo "The private key is still unreadable after unlock. Re-copy CPANEL_SSH_KEY from cPanel (View/Download Key)."
-            exit 1
-          fi
+      - name: Upload and switch release on CreemHost
+        run: |
+          set -euo pipefail
+          SSH="ssh -p ${CPANEL_PORT} -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=20 ${CPANEL_USERNAME}@${CPANEL_HOST}"
 
-          env_quote() {
-            printf "'%s'" "${1//\'/\'\\\'\'}"
+          echo "Testing SSH..."
+          $SSH "echo SSH_OK"
+
+          echo "Uploading release..."
+          $SSH "set -e; rm -rf ~/mayonity-release.new; mkdir -p ~/mayonity-release.new; tar -xzf - -C ~/mayonity-release.new" \
+            < "$RUNNER_TEMP/mayonity-release.tar.gz"
+
+          echo "Switching release and restarting..."
+          $SSH "APP='${CPANEL_APP_PATH}' bash -s" <<'REMOTE'
+          set -euo pipefail
+          NEW="$HOME/mayonity-release.new"
+          cd "$APP"
+          [ -f .env ] || { echo "ERROR: $APP/.env is missing on the server."; exit 1; }
+
+          # Swap the big folders with renames (near-instant), then copy the rest.
+          for d in .next node_modules; do
+            rm -rf "$APP/$d.old"
+            [ -e "$APP/$d" ] && mv "$APP/$d" "$APP/$d.old"
+            mv "$NEW/$d" "$APP/$d"
+          done
+          cp -a "$NEW/." "$APP/"
+          mkdir -p "$APP/public/uploads" "$APP/ai-powered/invoice-intake/data"
+
+          # Only this app's `node server.js` processes (other sites on the same
+          # Linux user run the same command from their own folder).
+          APP_REAL="$(readlink -f "$APP")"
+          app_pids() {
+            for p in $(pgrep -u "$(id -un)" -f '^node server.js' || true); do
+              [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null || true)" = "$APP_REAL" ] && echo "$p"
+            done
           }
-          umask 077
-          {
-            printf "DATABASE_URL=%s\n" "$(env_quote "$ENV_DATABASE_URL")"
-            printf "AUTH_SECRET=%s\n" "$(env_quote "$ENV_AUTH_SECRET")"
-            printf "NEXT_PUBLIC_SITE_URL=%s\n" "$(env_quote "$ENV_NEXT_PUBLIC_SITE_URL")"
-            if [ -n "${ENV_NEXT_PUBLIC_GA_ID:-}" ]; then
-              printf "NEXT_PUBLIC_GA_ID=%s\n" "$(env_quote "$ENV_NEXT_PUBLIC_GA_ID")"
+          OLD_PIDS="$(app_pids | tr '\n' ' ')"
+          [ -n "$OLD_PIDS" ] && kill -TERM $OLD_PIDS || true
+          for i in $(seq 1 15); do
+            sleep 2
+            NEW_PIDS="$(app_pids | tr '\n' ' ')"
+            if [ -n "$NEW_PIDS" ] && [ "$NEW_PIDS" != "$OLD_PIDS" ]; then
+              echo "App restarted (pid $NEW_PIDS)."
+              rm -rf "$APP/.next.old" "$APP/node_modules.old" "$NEW"
+              exit 0
             fi
-            printf "NODE_ENV=production\n"
-            if [ -n "${ENV_SMTP_HOST:-}" ]; then
-              printf "SMTP_HOST=%s\n" "$(env_quote "$ENV_SMTP_HOST")"
-              printf "SMTP_PORT=%s\n" "$(env_quote "${ENV_SMTP_PORT:-587}")"
-              printf "SMTP_USER=%s\n" "$(env_quote "$ENV_SMTP_USER")"
-              printf "SMTP_PASS=%s\n" "$(env_quote "$ENV_SMTP_PASS")"
-              printf "SMTP_FROM=%s\n" "$(env_quote "${ENV_SMTP_FROM:-$ENV_SMTP_USER}")"
-              printf "SMTP_SECURE=%s\n" "$(env_quote "${ENV_SMTP_SECURE:-false}")"
-              printf "SMTP_TLS_REJECT_UNAUTHORIZED=%s\n" "$(env_quote "${ENV_SMTP_TLS_REJECT_UNAUTHORIZED:-false}")"
-              if [ -n "${ENV_ADMIN_NOTIFY_EMAIL:-}" ]; then
-                printf "ADMIN_NOTIFY_EMAIL=%s\n" "$(env_quote "$ENV_ADMIN_NOTIFY_EMAIL")"
-              fi
-            fi
-          } > "$RUNNER_TEMP/cpanel.env"
+          done
+          echo "ERROR: app did not restart. Press Restart in the CreemHost panel and check its log."
+          exit 1
+          REMOTE
 
-          SSH_OPTS="-i $HOME/.ssh/cpanel_deploy -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=20"
-
-          echo "Testing SSH to ${CPANEL_USERNAME}@${CPANEL_HOST}:${CPANEL_PORT}..."
-          if ! ssh -p "${CPANEL_PORT}" $SSH_OPTS "${CPANEL_USERNAME}@${CPANEL_HOST}" "echo SSH_OK"; then
-            echo "SSH rejected the key (Permission denied publickey)."
-            echo "1. cPanel → SSH Access → Manage Keys → Authorize the PUBLIC key that belongs to this private key"
-            echo "2. CPANEL_SSH_KEY must be the matching PRIVATE key"
-            echo "3. CPANEL_USERNAME must be the cPanel user (example: mayonity), not an email"
-            echo "4. CPANEL_HOST should be the server IP if the domain does not point at SSH yet"
-            exit 1
-          fi
-
-          echo "Uploading .env..."
-          scp -P "${CPANEL_PORT}" $SSH_OPTS "$RUNNER_TEMP/cpanel.env" "${CPANEL_USERNAME}@${CPANEL_HOST}:/tmp/cpanel.env"
-
-          echo "Uploading prebuilt release (this can take a few minutes)..."
-          ssh -p "${CPANEL_PORT}" $SSH_OPTS "${CPANEL_USERNAME}@${CPANEL_HOST}" \
-            "set -euo pipefail; mkdir -p '${CPANEL_APP_PATH}'; tar -xzf - -C '${CPANEL_APP_PATH}'" \
-            < mayonity-release.tar.gz
-
-          echo "Syncing database and restarting app..."
-          ssh -p "${CPANEL_PORT}" $SSH_OPTS "${CPANEL_USERNAME}@${CPANEL_HOST}" \
-            "set -euo pipefail; mv /tmp/cpanel.env '${CPANEL_APP_PATH}/.env'; chmod 600 '${CPANEL_APP_PATH}/.env'; chmod +x '${CPANEL_APP_PATH}/scripts/cpanel-build.sh'; '${CPANEL_APP_PATH}/scripts/cpanel-build.sh' '${CPANEL_APP_PATH}' '${CPANEL_NODEVENV}'"
-
-          echo "Deployment completed successfully."
+      - name: Check the website
+        run: |
+          UA="Mozilla/5.0 (compatible; deploy-check)"
+          for i in $(seq 1 15); do
+            code="$(curl -sL -A "$UA" --max-time 20 -o /dev/null -w '%{http_code}' "${ENV_NEXT_PUBLIC_SITE_URL}/" || true)"
+            echo "try $i: ${ENV_NEXT_PUBLIC_SITE_URL}/ -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Website did not return 200."
+          exit 1
