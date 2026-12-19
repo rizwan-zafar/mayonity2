@@ -6,6 +6,9 @@ export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/intake") || pathname.startsWith("/api/intake")) {
+    if (process.env.INTAKE_ENABLED !== "true") {
+      return new NextResponse(null, { status: 404 });
+    }
     return intakeMiddleware(request);
   }
 
