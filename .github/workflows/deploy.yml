@@ -134,6 +134,13 @@ jobs:
           cp -a "$NEW/." "$APP/"
           mkdir -p "$APP/public/uploads" "$APP/ai-powered/invoice-intake/data"
 
+          # The build runs without a database (SKIP_DB_BUILD=1), so the pages it
+          # prerenders hold EMPTY lists (team, portfolio, services...). Drop them so
+          # Next renders each page from the real database on first request and
+          # caches it from then on (revalidate rules still apply).
+          find "$APP/.next/server/app" -type f \( -name '*.html' -o -name '*.rsc' -o -name '*.meta' \) -delete 2>/dev/null || true
+          rm -rf "$APP/.next/cache/fetch-cache"
+
           # Only this app's `node server.js` processes (other sites on the same
           # Linux user run the same command from their own folder).
           APP_REAL="$(readlink -f "$APP")"
