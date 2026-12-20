@@ -18,7 +18,7 @@ export function Logo({ className = "", variant = "compact", priority = false }) 
     );
   }
 
-  const src = "/images/brand/mayonity-logo.webp";
+  const src = "/images/brand/logo-preview.png";
 
   return (
     <Link
