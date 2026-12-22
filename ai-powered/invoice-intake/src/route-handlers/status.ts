@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireIntakeSession } from "../auth";
 import { intakeDb } from "../db";
 import { logAudit } from "../audit";
+import { getVisitorId } from "../visitor";
 
 export async function POST(
   req: Request,
@@ -20,7 +21,10 @@ export async function POST(
   const status = statusMap[action];
   if (!status) return NextResponse.json({ error: "Unknown action" }, { status: 400 });
 
-  const invoice = await intakeDb.intakeInvoice.findUnique({ where: { id } });
+  const sessionId = await getVisitorId();
+  const invoice = sessionId
+    ? await intakeDb.intakeInvoice.findFirst({ where: { id, sessionId } })
+    : null;
   if (!invoice) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   if (status === "approved") {

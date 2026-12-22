@@ -3,8 +3,14 @@ import {
   isLiveExtractionConfigured,
   isMockExtraction,
 } from "../extraction-mode";
+import { isIntakeAdmin } from "../admin";
 
-export function ExtractionModeBanner() {
+/**
+ * Technical details (provider/model, setup hints) are shown to admins and in development only,
+ * never to public visitors.
+ */
+export async function ExtractionModeBanner() {
+  if (!(await isIntakeAdmin())) return null;
   if (isMockExtraction()) {
     return (
       <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">

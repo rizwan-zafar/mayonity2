@@ -2,13 +2,19 @@ import { NextResponse } from "next/server";
 import { requireIntakeSession } from "../auth";
 import { rateLimit } from "../rate-limit";
 import { detectMime } from "../files";
-import { processUpload } from "../invoice-service";
+import { DemoLimitError, processUpload } from "../invoice-service";
+import { DEMO_LIMIT_MESSAGE, clientIp } from "../demo-limits";
+import { getVisitorId } from "../visitor";
 
 export async function POST(req: Request) {
   const session = await requireIntakeSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const sessionId = await getVisitorId();
+  if (!sessionId) {
+    return NextResponse.json({ error: "Please reload the page and try again." }, { status: 400 });
+  }
+  const ip = clientIp(req);
   if (!rateLimit(`upload:${ip}`, 30, 60_000)) {
     return NextResponse.json({ error: "Too many uploads. Try again shortly." }, { status: 429 });
   }
@@ -29,9 +35,12 @@ export async function POST(req: Request) {
       );
     }
     try {
-      const id = await processUpload(buf, mime, file.name);
+      const id = await processUpload(buf, mime, file.name, { sessionId, ip });
       ids.push(id);
     } catch (e) {
+      if (e instanceof DemoLimitError) {
+        return NextResponse.json({ error: DEMO_LIMIT_MESSAGE, code: "DEMO_LIMIT" }, { status: 429 });
+      }
       const code = e instanceof Error ? e.message : "";
       const msg =
         code === "FILE_TOO_LARGE"

@@ -38,6 +38,7 @@ model IntakeInvoice {
   notes           String?
   fieldConfidence String                @default("{}")
   flags           String                @default("[]")
+  sessionId       String?
   fileId          String
   file            IntakeFile            @relation(fields: [fileId], references: [id])
   createdAt       DateTime              @default(now())
@@ -46,6 +47,7 @@ model IntakeInvoice {
   auditLogs       IntakeAuditLog[]
 
   @@index([status])
+  @@index([sessionId])
   @@index([supplierName, invoiceNumber])
   @@index([invoiceDate])
 }

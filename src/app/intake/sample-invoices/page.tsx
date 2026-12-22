@@ -17,13 +17,15 @@ export default function SampleInvoicesPage() {
       </p>
       <h1 className="text-2xl font-semibold">Sample invoices</h1>
       <p className="mt-2 text-sm text-slate-600">
-        After seeding, upload these from the queue page or copy from{" "}
-        <code className="text-xs">ai-powered/invoice-intake/sample-invoices/</code>.
+        Download a sample, then upload it on the queue page. Samples are read instantly with fixed fictional data.
       </p>
       <ul className="intake-card mt-4 list-inside list-disc text-sm">
         {samples.map((s) => (
           <li key={s.file}>
-            {s.file} — {s.note}
+            <a href={`/api/intake/samples/${s.file}`} className="underline" download>
+              {s.file}
+            </a>{" "}
+            — {s.note}
           </li>
         ))}
       </ul>

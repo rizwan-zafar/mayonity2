@@ -3,6 +3,7 @@ import { requireIntakeSession } from "../auth";
 import { intakeDb } from "../db";
 import { invoicePatchSchema } from "../schemas";
 import { logAudit } from "../audit";
+import { getVisitorId } from "../visitor";
 import { computeFlagsForInvoice, persistFlags } from "../invoice-service";
 
 function parseDateInput(iso: string | null | undefined) {
@@ -15,10 +16,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const session = await requireIntakeSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await ctx.params;
-  const invoice = await intakeDb.intakeInvoice.findUnique({
-    where: { id },
-    include: { file: true },
-  });
+  const sessionId = await getVisitorId();
+  const invoice = sessionId
+    ? await intakeDb.intakeInvoice.findFirst({ where: { id, sessionId }, include: { file: true } })
+    : null;
   if (!invoice) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ invoice });
 }
@@ -33,7 +34,10 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
     return NextResponse.json({ error: "Invalid data." }, { status: 400 });
   }
 
-  const before = await intakeDb.intakeInvoice.findUnique({ where: { id } });
+  const sessionId = await getVisitorId();
+  const before = sessionId
+    ? await intakeDb.intakeInvoice.findFirst({ where: { id, sessionId } })
+    : null;
   if (!before) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const p = parsed.data;

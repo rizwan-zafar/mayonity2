@@ -3,6 +3,7 @@ import { requireIntakeSession } from "../auth";
 import { intakeDb } from "../db";
 import { getSettings } from "../settings";
 import { logAudit } from "../audit";
+import { isIntakeAdmin } from "../admin";
 
 export async function GET() {
   const session = await requireIntakeSession();
@@ -14,6 +15,10 @@ export async function GET() {
 export async function PATCH(req: Request) {
   const session = await requireIntakeSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // Settings are shared by every visitor, so on the public demo only an admin may change them.
+  if (!(await isIntakeAdmin())) {
+    return NextResponse.json({ error: "Settings are read-only in the public demo." }, { status: 403 });
+  }
   const body = await req.json().catch(() => ({}));
   const data: Record<string, unknown> = {};
   const allowed = [

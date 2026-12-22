@@ -4,20 +4,24 @@ import { intakeDb } from "../db";
 import { getSettings } from "../settings";
 import { buildCsvRows, toCsvString } from "../csv";
 import { logAudit } from "../audit";
+import { getVisitorId } from "../visitor";
 
 export async function POST(req: Request) {
   const session = await requireIntakeSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  const sessionId = await getVisitorId();
+  if (!sessionId) return NextResponse.json({ error: "No invoices to export." }, { status: 400 });
   const body = await req.json().catch(() => ({}));
   const includeExported = Boolean(body.includeExported);
   const ids = Array.isArray(body.ids) ? body.ids.filter((x) => typeof x === "string") : [];
 
   const where: {
     status: string;
+    sessionId: string;
     id?: { in: string[] };
     exports?: { none: Record<string, never> };
-  } = { status: "approved" };
+  } = { status: "approved", sessionId };
 
   if (ids.length) where.id = { in: ids };
   if (!includeExported) where.exports = { none: {} };

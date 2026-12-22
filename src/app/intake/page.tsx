@@ -3,7 +3,9 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { intakeDb } from "@ai-powered/invoice-intake/db";
 import { IntakeFlash } from "@ai-powered/invoice-intake/components/IntakeFlash";
+import { DemoBanner } from "@ai-powered/invoice-intake/components/DemoBanner";
 import { UploadPanel } from "@ai-powered/invoice-intake/components/UploadPanel";
+import { getVisitorId } from "@ai-powered/invoice-intake/visitor";
 import { StatusBadge } from "@ai-powered/invoice-intake/components/StatusBadge";
 
 export default async function IntakeHomePage({
@@ -12,8 +14,9 @@ export default async function IntakeHomePage({
   searchParams: Promise<{ on_hold?: string; rejected?: string }>;
 }) {
   const sp = await searchParams;
-  const queue = await intakeDb.intakeInvoice.findMany({
-    where: { status: { in: ["in_review", "extraction_failed", "on_hold", "extracting"] } },
+  const sessionId = await getVisitorId();
+  const queue = !sessionId ? [] : await intakeDb.intakeInvoice.findMany({
+    where: { sessionId, status: { in: ["in_review", "extraction_failed", "on_hold", "extracting"] } },
     orderBy: { updatedAt: "desc" },
     take: 50,
   });
@@ -28,7 +31,8 @@ export default async function IntakeHomePage({
           approval before any CSV leaves the system.
         </p>
       </section>
-      <section>
+      <section className="space-y-3">
+        <DemoBanner />
         <UploadPanel />
       </section>
       <section className="intake-card">

@@ -4,15 +4,16 @@ import { intakeDb } from "@ai-powered/invoice-intake/db";
 import { ReviewClient } from "@ai-powered/invoice-intake/components/ReviewClient";
 import { isLiveExtractionConfigured } from "@ai-powered/invoice-intake/extraction-mode";
 import { getSettings } from "@ai-powered/invoice-intake/settings";
+import { getVisitorId } from "@ai-powered/invoice-intake/visitor";
 import { notFound } from "next/navigation";
 
 export default async function ReviewPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const invoice = await intakeDb.intakeInvoice.findUnique({
-    where: { id },
-    include: { file: true },
-  });
-  if (!invoice) notFound();
+  const sessionId = await getVisitorId();
+  const invoice = sessionId
+    ? await intakeDb.intakeInvoice.findFirst({ where: { id, sessionId }, include: { file: true } })
+    : null;
+  if (!invoice || !sessionId) notFound();
 
   const settings = await getSettings();
 
@@ -23,6 +24,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
 
   const next = await intakeDb.intakeInvoice.findFirst({
     where: {
+      sessionId,
       status: { in: ["in_review", "extraction_failed"] },
       id: { not: id },
     },

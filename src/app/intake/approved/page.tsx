@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import Link from "next/link";
 import { intakeDb } from "@ai-powered/invoice-intake/db";
+import { getVisitorId } from "@ai-powered/invoice-intake/visitor";
 import { ApprovedFlash } from "@ai-powered/invoice-intake/components/ApprovedFlash";
 import { ExportButton } from "@ai-powered/invoice-intake/components/ExportButton";
 
@@ -12,8 +13,10 @@ export default async function ApprovedPage({
 }) {
   const sp = await searchParams;
   const supplier = sp.supplier?.trim();
-  const invoices = await intakeDb.intakeInvoice.findMany({
+  const sessionId = await getVisitorId();
+  const invoices = !sessionId ? [] : await intakeDb.intakeInvoice.findMany({
     where: {
+      sessionId,
       status: "approved",
       ...(supplier ? { supplierName: { contains: supplier } } : {}),
     },

@@ -2,9 +2,13 @@ export const dynamic = "force-dynamic";
 
 import Link from "next/link";
 import { intakeDb } from "@ai-powered/invoice-intake/db";
+import { getVisitorId } from "@ai-powered/invoice-intake/visitor";
 
 export default async function AuditPage() {
-  const logs = await intakeDb.intakeAuditLog.findMany({
+  const sessionId = await getVisitorId();
+  // Only audit rows that belong to this visitor's own invoices.
+  const logs = !sessionId ? [] : await intakeDb.intakeAuditLog.findMany({
+    where: { invoice: { sessionId } },
     orderBy: { createdAt: "desc" },
     take: 200,
   });
