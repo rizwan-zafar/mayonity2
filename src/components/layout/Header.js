@@ -9,6 +9,7 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 const links = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/workflow-automation", label: "Workflow automation" },
   { href: "/portfolio", label: "Work" },
   { href: "/team", label: "Team" },
   { href: "/blog", label: "Blog" },
