@@ -6,7 +6,12 @@ import {
 import type { ExtractionResult } from "./schemas";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const MODEL_FALLBACKS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const MODEL_FALLBACKS = ["gemini-3.5-flash-lite"];
+
+const GEMINI_FETCH_TIMEOUT_MS = 40_000;
+const EXTRACTION_DEADLINE_MS = 80_000;
+const EXTRACTION_DEADLINE_ERROR =
+  "Gemini is taking too long. Click Re-read from PDF to try again, or enter the invoice manually.";
 
 function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
@@ -84,11 +89,24 @@ async function callGemini(opts: {
     },
   };
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(GEMINI_FETCH_TIMEOUT_MS),
+    });
+  } catch (e) {
+    const name = e instanceof Error ? e.name : "";
+    if (name === "TimeoutError" || name === "AbortError") {
+      const err = new Error("Gemini timed out") as GeminiCallError;
+      err.retryable = false;
+      err.modelNotFound = false;
+      throw err;
+    }
+    throw e;
+  }
 
   const json = (await res.json().catch(() => ({}))) as GeminiResponse;
   if (!res.ok) {
@@ -142,9 +160,13 @@ export async function extractWithGemini(opts: {
   const models = modelsToTry();
   let lastError = "Gemini request failed.";
   let lastRetryable = false;
+  const start = Date.now();
 
   for (const model of models) {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() - start > EXTRACTION_DEADLINE_MS) {
+        return { ok: false, error: EXTRACTION_DEADLINE_ERROR };
+      }
       try {
         const data = await extractOnce(apiKey, model, opts);
         return { ok: true, data };
@@ -155,7 +177,11 @@ export async function extractWithGemini(opts: {
 
         if (lastError === "invalid_json") break;
 
-        if (err.retryable && attempt < 2) {
+        if (lastError === "Gemini timed out") {
+          return { ok: false, error: EXTRACTION_DEADLINE_ERROR };
+        }
+
+        if (err.retryable && attempt < 1) {
           await sleep(800 * (attempt + 1));
           continue;
         }
