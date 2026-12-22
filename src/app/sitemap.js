@@ -26,6 +26,7 @@ function staticEntries() {
     "/contact",
     "/website-cost-calculator",
     "/partners",
+    "/workflow-automation",
     "/careers",
     "/privacy-policy",
     "/terms-and-conditions",

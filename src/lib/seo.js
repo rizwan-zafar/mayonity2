@@ -158,6 +158,26 @@ export function locationServiceJsonLd(location, settings) {
   };
 }
 
+export function workflowAutomationServiceJsonLd(description) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Workflow automation for small business",
+    description,
+    url: siteUrl("/workflow-automation"),
+    provider: {
+      "@type": "Organization",
+      name: "Mayonity",
+      url: siteUrl(),
+    },
+    areaServed: [
+      { "@type": "Country", name: "Singapore" },
+      { "@type": "Country", name: "Malaysia" },
+      { "@type": "Country", name: "Australia" },
+    ],
+  };
+}
+
 export function serviceJsonLd(service, settings) {
   const description =
     (service.metaDescription && service.metaDescription.trim()) ||

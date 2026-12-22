@@ -11,6 +11,7 @@ export const RESERVED_LOCATION_SLUGS = new Set([
   "terms-and-conditions",
   "admin",
   "api",
+  "workflow-automation",
 ]);
 
 export function isReservedLocationSlug(slug) {

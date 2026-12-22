@@ -9,6 +9,7 @@ import {
   CALCULATOR_CONTACT_PREFILL_KEY,
 } from "@/lib/websiteCostCalculatorConfig";
 import { QUOTE_REVIEW_SERVICE_OPTION } from "@/components/marketing/QuoteReviewPromo";
+import { WORKFLOW_AUTOMATION_SERVICE_OPTION } from "@/lib/workflow-automation-contact";
 import { getCountryLabel, getSiteTypeLabel } from "@/lib/websiteCostCalculator";
 
 const initial = { ok: false, error: "", fieldErrors: {}, values: null };
@@ -70,9 +71,12 @@ export function ContactForm({
   const formStartTracked = useRef(false);
   const draftAtSubmit = useRef(emptyDraft);
   const dbServiceNames = (services || []).map((s) => s.name);
-  const serviceOptions = dbServiceNames.includes(QUOTE_REVIEW_SERVICE_OPTION)
+  let serviceOptions = dbServiceNames.includes(QUOTE_REVIEW_SERVICE_OPTION)
     ? dbServiceNames
     : [...dbServiceNames, QUOTE_REVIEW_SERVICE_OPTION];
+  if (!serviceOptions.includes(WORKFLOW_AUTOMATION_SERVICE_OPTION)) {
+    serviceOptions = [...serviceOptions, WORKFLOW_AUTOMATION_SERVICE_OPTION];
+  }
 
   useEffect(() => {
     if (!state.values) return;

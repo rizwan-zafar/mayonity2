@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/ui/Section";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { QUOTE_REVIEW_SERVICE_OPTION } from "@/components/marketing/QuoteReviewPromo";
+import { WORKFLOW_AUTOMATION_SERVICE_OPTION } from "@/lib/workflow-automation-contact";
 import { getActiveServices, getSettings, getSocialLinks } from "@/lib/data";
 import { JsonLd, breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { buildStaticPageMetadata } from "@/lib/seo-meta";
@@ -26,6 +27,8 @@ export default async function ContactPage({ searchParams }) {
     prefillService = QUOTE_REVIEW_SERVICE_OPTION;
   } else if (params?.source === "partners" && params?.type === "agency") {
     prefillService = "Website Development";
+  } else if (params?.source === "workflow-automation") {
+    prefillService = WORKFLOW_AUTOMATION_SERVICE_OPTION;
   }
 
   const [services, settings, socials] = await Promise.all([

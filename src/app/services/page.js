@@ -41,6 +41,16 @@ export default async function ServicesPage() {
             </Link>
           ))}
         </div>
+        <div className="mt-12 rounded-[1.5rem] border border-white/10 px-6 py-7">
+          <h2 className="display text-2xl md:text-3xl">Workflow automation</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted">
+            Fixed-price automations for one repetitive task. See how we scope a project and try the
+            Invoice Intake demo.
+          </p>
+          <Link href="/workflow-automation" className="mt-4 inline-flex text-sm text-accent">
+            Workflow automation for small business →
+          </Link>
+        </div>
         <div className="mt-12 border-t border-white/10 pt-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Cost guides</p>
           <ul className="mt-4 grid gap-2 text-sm text-muted">

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { formatDate, readingTimeFrom, siteUrl } from "@/lib/utils";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { COST_GUIDE_SLUGS_WITH_QUOTE_PROMO, QuoteReviewPromo } from "@/components/marketing/QuoteReviewPromo";
+import { WorkflowAutomationBlogPromo } from "@/components/marketing/WorkflowAutomationBlogPromo";
+import { WORKFLOW_AUTOMATION_BLOG_SLUG } from "@/lib/workflow-automation-contact";
 
 /**
  * @param {{
@@ -103,6 +105,9 @@ export function BlogArticleView({ post, settings, related, html, toc, isPreview 
         </aside>
         <div data-blog-article className="prose-mayonity max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
         {COST_GUIDE_SLUGS_WITH_QUOTE_PROMO.includes(slug) ? <QuoteReviewPromo className="mt-8" /> : null}
+        {slug === WORKFLOW_AUTOMATION_BLOG_SLUG ? (
+          <WorkflowAutomationBlogPromo className="mt-8" />
+        ) : null}
       </div>
       {related.length ? (
         <div className="mx-auto mt-16 max-w-7xl">
