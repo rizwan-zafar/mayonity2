@@ -51,10 +51,9 @@ const PROJECT_STEPS = [
 ];
 
 const GOOD_TO_KNOW = [
-  "We keep the scope small on purpose: one task done properly beats ten half-done.",
+  "We keep each project to one task, so we can finish it properly.",
   "You own the automation and the documentation we deliver.",
-  "Where a task involves personal data, we can build with restricted access and activity logs. We do not give legal or tax advice.",
-  "Mayonity is a small remote team working with clients in Singapore, Malaysia and Australia.",
+  "Where a task involves personal data, we can build with restricted access and activity logs. We don't give legal or tax advice.",
 ];
 
 const FAQS = [
@@ -66,22 +65,22 @@ const FAQS = [
   {
     question: "What does it cost?",
     answer:
-      "Every project is quoted at a fixed price after a 30-minute call, so you know the cost before we start.",
+      "We quote a fixed price after a 30-minute call, so you know the cost before any work starts.",
   },
   {
     question: "How long does it take?",
     answer:
-      "Typically 2-3 weeks for one task. It depends on the task and how quickly we get examples and feedback, so it is an estimate, not a guarantee.",
+      "Typically 2-3 weeks for one task, but it depends on the task and how quickly we get examples and feedback. Treat it as an estimate until you have the quote.",
   },
   {
     question: "Which tools do you work with?",
     answer:
-      "The tools you already use, such as email, spreadsheets and your accounting or customer software. On the call we confirm what is possible for your setup.",
+      "The tools you already use, such as email, spreadsheets and your accounting or customer software. On the call we'll check what's possible with your setup.",
   },
   {
     question: "Can you connect to Xero or MYOB?",
     answer:
-      "It depends on the tool and the task. Our demo exports a CSV that you import yourself. If a live connection is worth it for your task, we will say so on the call and quote it separately.",
+      "It depends on the tool and the task. Our demo exports a CSV that you import yourself. If a live connection is worth it for your task, we'll say so on the call and quote it separately.",
   },
   {
     question: "Who owns the automation?",
@@ -137,11 +136,10 @@ export default function WorkflowAutomationPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-white">Fixed price. Typically live in 2-3 weeks.</p>
           <p className="mt-6 max-w-2xl body-copy">
-            Most small businesses do not need a big system. They need one repetitive job to stop eating
-            the week: keying in supplier bills, sorting enquiries, rebuilding the same report every
-            month. Mayonity is a small remote team that builds that one automation, hands it over, and
-            stays available if something needs fixing. We work with businesses in Singapore, Malaysia and
-            Australia.
+            If your week keeps disappearing into the same job, keying in supplier bills, sorting
+            enquiries, rebuilding the monthly report, that one job is where we start. We build the
+            automation, hand it over, and fix things if they break. We&apos;re a small remote team
+            working with businesses in Singapore, Malaysia and Australia.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <MagneticButton href={WORKFLOW_AUTOMATION_CONTACT_PATH}>Discuss Your Project</MagneticButton>
@@ -169,13 +167,13 @@ export default function WorkflowAutomationPage() {
         <div className="glass rounded-[1.8rem] p-8 md:p-12">
           <h2 className="display text-4xl md:text-5xl">See a working example</h2>
           <p className="mt-5 max-w-2xl body-copy">
-            Invoice Intake is a demo of what one automated task looks like. Upload a sample supplier
+            Invoice Intake is a small demo we built to show what one automated task looks like. Upload a sample supplier
             invoice. It reads the printed fields, runs Australian GST and ABN checks, flags anything
             that does not add up in plain English, and waits for a person to approve before it exports
             a CSV for Xero or a spreadsheet.
           </p>
           <p className="mt-4 max-w-2xl text-muted">
-            It is a demo with sample data. It exports a file for you to import and does not sync live
+            It&apos;s a demo with sample data. It exports a file for you to import and doesn&apos;t sync live
             with Xero or MYOB.
           </p>
           {/* TODO: Add invoice-intake-demo-review-screen.webp — alt: "Invoice Intake demo review screen showing the extracted supplier and GST total and a flag where the totals do not match" */}
@@ -183,7 +181,7 @@ export default function WorkflowAutomationPage() {
             Try the demo
           </IntakeDemoLink>
           <p className="mt-4 text-sm text-muted">
-            Please use the sample invoices. Do not upload real client documents.
+            Please use the sample invoices. Don&apos;t upload real client documents.
           </p>
         </div>
       </section>
