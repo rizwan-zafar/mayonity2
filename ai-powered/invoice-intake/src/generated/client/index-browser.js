@@ -146,6 +146,7 @@ exports.Prisma.IntakeInvoiceScalarFieldEnum = {
   notes: 'notes',
   fieldConfidence: 'fieldConfidence',
   flags: 'flags',
+  sessionId: 'sessionId',
   fileId: 'fileId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

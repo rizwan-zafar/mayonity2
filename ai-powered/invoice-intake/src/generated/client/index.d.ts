@@ -2611,6 +2611,7 @@ export namespace Prisma {
     notes: string | null
     fieldConfidence: string | null
     flags: string | null
+    sessionId: string | null
     fileId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2632,6 +2633,7 @@ export namespace Prisma {
     notes: string | null
     fieldConfidence: string | null
     flags: string | null
+    sessionId: string | null
     fileId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2653,6 +2655,7 @@ export namespace Prisma {
     notes: number
     fieldConfidence: number
     flags: number
+    sessionId: number
     fileId: number
     createdAt: number
     updatedAt: number
@@ -2688,6 +2691,7 @@ export namespace Prisma {
     notes?: true
     fieldConfidence?: true
     flags?: true
+    sessionId?: true
     fileId?: true
     createdAt?: true
     updatedAt?: true
@@ -2709,6 +2713,7 @@ export namespace Prisma {
     notes?: true
     fieldConfidence?: true
     flags?: true
+    sessionId?: true
     fileId?: true
     createdAt?: true
     updatedAt?: true
@@ -2730,6 +2735,7 @@ export namespace Prisma {
     notes?: true
     fieldConfidence?: true
     flags?: true
+    sessionId?: true
     fileId?: true
     createdAt?: true
     updatedAt?: true
@@ -2838,6 +2844,7 @@ export namespace Prisma {
     notes: string | null
     fieldConfidence: string
     flags: string
+    sessionId: string | null
     fileId: string
     createdAt: Date
     updatedAt: Date
@@ -2878,6 +2885,7 @@ export namespace Prisma {
     notes?: boolean
     fieldConfidence?: boolean
     flags?: boolean
+    sessionId?: boolean
     fileId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2903,6 +2911,7 @@ export namespace Prisma {
     notes?: boolean
     fieldConfidence?: boolean
     flags?: boolean
+    sessionId?: boolean
     fileId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2925,6 +2934,7 @@ export namespace Prisma {
     notes?: boolean
     fieldConfidence?: boolean
     flags?: boolean
+    sessionId?: boolean
     fileId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2947,12 +2957,13 @@ export namespace Prisma {
     notes?: boolean
     fieldConfidence?: boolean
     flags?: boolean
+    sessionId?: boolean
     fileId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type IntakeInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "status" | "supplierName" | "supplierAbn" | "invoiceNumber" | "invoiceDate" | "dueDate" | "currency" | "lineItems" | "subtotal" | "gstAmount" | "total" | "notes" | "fieldConfidence" | "flags" | "fileId" | "createdAt" | "updatedAt", ExtArgs["result"]["intakeInvoice"]>
+  export type IntakeInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "status" | "supplierName" | "supplierAbn" | "invoiceNumber" | "invoiceDate" | "dueDate" | "currency" | "lineItems" | "subtotal" | "gstAmount" | "total" | "notes" | "fieldConfidence" | "flags" | "sessionId" | "fileId" | "createdAt" | "updatedAt", ExtArgs["result"]["intakeInvoice"]>
   export type IntakeInvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     file?: boolean | IntakeFileDefaultArgs<ExtArgs>
     exports?: boolean | IntakeInvoice$exportsArgs<ExtArgs>
@@ -2989,6 +3000,7 @@ export namespace Prisma {
       notes: string | null
       fieldConfidence: string
       flags: string
+      sessionId: string | null
       fileId: string
       createdAt: Date
       updatedAt: Date
@@ -3433,6 +3445,7 @@ export namespace Prisma {
     readonly notes: FieldRef<"IntakeInvoice", 'String'>
     readonly fieldConfidence: FieldRef<"IntakeInvoice", 'String'>
     readonly flags: FieldRef<"IntakeInvoice", 'String'>
+    readonly sessionId: FieldRef<"IntakeInvoice", 'String'>
     readonly fileId: FieldRef<"IntakeInvoice", 'String'>
     readonly createdAt: FieldRef<"IntakeInvoice", 'DateTime'>
     readonly updatedAt: FieldRef<"IntakeInvoice", 'DateTime'>
@@ -8270,6 +8283,7 @@ export namespace Prisma {
     notes: 'notes',
     fieldConfidence: 'fieldConfidence',
     flags: 'flags',
+    sessionId: 'sessionId',
     fileId: 'fileId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -8481,6 +8495,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"IntakeInvoice"> | string | null
     fieldConfidence?: StringFilter<"IntakeInvoice"> | string
     flags?: StringFilter<"IntakeInvoice"> | string
+    sessionId?: StringNullableFilter<"IntakeInvoice"> | string | null
     fileId?: StringFilter<"IntakeInvoice"> | string
     createdAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
     updatedAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
@@ -8505,6 +8520,7 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     fieldConfidence?: SortOrder
     flags?: SortOrder
+    sessionId?: SortOrderInput | SortOrder
     fileId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8532,6 +8548,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"IntakeInvoice"> | string | null
     fieldConfidence?: StringFilter<"IntakeInvoice"> | string
     flags?: StringFilter<"IntakeInvoice"> | string
+    sessionId?: StringNullableFilter<"IntakeInvoice"> | string | null
     fileId?: StringFilter<"IntakeInvoice"> | string
     createdAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
     updatedAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
@@ -8556,6 +8573,7 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     fieldConfidence?: SortOrder
     flags?: SortOrder
+    sessionId?: SortOrderInput | SortOrder
     fileId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -8585,6 +8603,7 @@ export namespace Prisma {
     notes?: StringNullableWithAggregatesFilter<"IntakeInvoice"> | string | null
     fieldConfidence?: StringWithAggregatesFilter<"IntakeInvoice"> | string
     flags?: StringWithAggregatesFilter<"IntakeInvoice"> | string
+    sessionId?: StringNullableWithAggregatesFilter<"IntakeInvoice"> | string | null
     fileId?: StringWithAggregatesFilter<"IntakeInvoice"> | string
     createdAt?: DateTimeWithAggregatesFilter<"IntakeInvoice"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"IntakeInvoice"> | Date | string
@@ -8938,6 +8957,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     file: IntakeFileCreateNestedOneWithoutInvoicesInput
@@ -8961,6 +8981,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     fileId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -8984,6 +9005,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     file?: IntakeFileUpdateOneRequiredWithoutInvoicesNestedInput
@@ -9007,6 +9029,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     fileId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9030,6 +9053,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     fileId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -9051,6 +9075,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -9071,6 +9096,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     fileId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9575,6 +9601,7 @@ export namespace Prisma {
     notes?: SortOrder
     fieldConfidence?: SortOrder
     flags?: SortOrder
+    sessionId?: SortOrder
     fileId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9602,6 +9629,7 @@ export namespace Prisma {
     notes?: SortOrder
     fieldConfidence?: SortOrder
     flags?: SortOrder
+    sessionId?: SortOrder
     fileId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9623,6 +9651,7 @@ export namespace Prisma {
     notes?: SortOrder
     fieldConfidence?: SortOrder
     flags?: SortOrder
+    sessionId?: SortOrder
     fileId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -10342,6 +10371,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     exports?: IntakeInvoiceExportCreateNestedManyWithoutInvoiceInput
@@ -10364,6 +10394,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     exports?: IntakeInvoiceExportUncheckedCreateNestedManyWithoutInvoiceInput
@@ -10414,6 +10445,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"IntakeInvoice"> | string | null
     fieldConfidence?: StringFilter<"IntakeInvoice"> | string
     flags?: StringFilter<"IntakeInvoice"> | string
+    sessionId?: StringNullableFilter<"IntakeInvoice"> | string | null
     fileId?: StringFilter<"IntakeInvoice"> | string
     createdAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
     updatedAt?: DateTimeFilter<"IntakeInvoice"> | Date | string
@@ -10642,6 +10674,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     file: IntakeFileCreateNestedOneWithoutInvoicesInput
@@ -10664,6 +10697,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     fileId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -10719,6 +10753,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     file?: IntakeFileUpdateOneRequiredWithoutInvoicesNestedInput
@@ -10741,6 +10776,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     fileId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10786,6 +10822,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     file: IntakeFileCreateNestedOneWithoutInvoicesInput
@@ -10808,6 +10845,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     fileId: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -10846,6 +10884,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     file?: IntakeFileUpdateOneRequiredWithoutInvoicesNestedInput
@@ -10868,6 +10907,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     fileId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10890,6 +10930,7 @@ export namespace Prisma {
     notes?: string | null
     fieldConfidence?: string
     flags?: string
+    sessionId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -10910,6 +10951,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     exports?: IntakeInvoiceExportUpdateManyWithoutInvoiceNestedInput
@@ -10932,6 +10974,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     exports?: IntakeInvoiceExportUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -10954,6 +10997,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     fieldConfidence?: StringFieldUpdateOperationsInput | string
     flags?: StringFieldUpdateOperationsInput | string
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
