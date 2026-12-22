@@ -28,6 +28,8 @@ export function SiteImage({
   if (!src?.trim()) return null;
 
   const remote = src.startsWith("http://") || src.startsWith("https://");
+  // Uploads are pre-resized WebP; bypass optimizer so new files serve without a cache miss 404.
+  const skipOptimizer = remote || src.startsWith("/uploads/");
 
   if (fill) {
     return (
@@ -38,7 +40,7 @@ export function SiteImage({
         className={className}
         sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
         priority={priority}
-        unoptimized={remote}
+        unoptimized={skipOptimizer}
       />
     );
   }
@@ -55,7 +57,7 @@ export function SiteImage({
       className={className}
       sizes={sizes ?? "(max-width: 768px) 100vw, 800px"}
       priority={priority}
-      unoptimized={remote}
+      unoptimized={skipOptimizer}
     />
   );
 }
