@@ -38,7 +38,21 @@ export default async function PostFormPage({ params }) {
       <Field label="Meta description" name="metaDescription" defaultValue={item?.metaDescription} textarea />
       <Field label="Excerpt" name="excerpt" defaultValue={item?.excerpt} textarea />
       <Field label="Content (Markdown)" name="content" defaultValue={item?.content} textarea />
-      <UploadField label="Featured image" name="featuredImage" defaultValue={item?.featuredImage} required />
+      <UploadField
+        label="Featured image"
+        name="featuredImage"
+        defaultValue={item?.featuredImage}
+        required
+        previewAspect="16/9"
+        hint={
+          <>
+            <strong className="font-medium text-white/80">Recommended: 1600×900 px (16:9).</strong> The site crops
+            images to fill the frame—keep faces, logos, and text near the center. Posts marked{" "}
+            <strong className="font-medium text-white/80">Featured</strong> on the blog home use a wider{" "}
+            <strong className="font-medium text-white/80">2:1</strong> crop at the top of the page.
+          </>
+        }
+      />
       <label className="grid gap-1 text-sm">
         Category
         <select name="categoryId" defaultValue={item?.categoryId || categories[0]?.id} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">

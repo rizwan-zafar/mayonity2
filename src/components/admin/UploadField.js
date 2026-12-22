@@ -15,7 +15,14 @@ async function uploadFile(file) {
   return json.url;
 }
 
-export function UploadField({ label, name, defaultValue = "", required = false }) {
+export function UploadField({
+  label,
+  name,
+  defaultValue = "",
+  required = false,
+  hint = "",
+  previewAspect = "default",
+}) {
   const inputRef = useRef(null);
   const [url, setUrl] = useState(defaultValue || "");
   const [status, setStatus] = useState("");
@@ -38,9 +45,13 @@ export function UploadField({ label, name, defaultValue = "", required = false }
     }
   }
 
+  const previewFrameClass =
+    previewAspect === "16/9" ? "relative mx-auto aspect-video w-full" : "relative mx-auto h-56 w-full";
+
   return (
     <div className="grid gap-2 text-sm">
       <p>{label}</p>
+      {hint ? <p className="text-xs leading-snug text-muted">{hint}</p> : null}
       <input type="hidden" name={name} value={url} required={required && !url} />
       <button
         type="button"
@@ -62,7 +73,7 @@ export function UploadField({ label, name, defaultValue = "", required = false }
         }`}
       >
         {url ? (
-          <div className="relative mx-auto h-56 w-full">
+          <div className={previewFrameClass}>
             <SiteImage src={url} alt="" fill className="rounded-xl object-cover" sizes="(max-width: 768px) 100vw, 400px" />
           </div>
         ) : (
