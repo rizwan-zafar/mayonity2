@@ -10,7 +10,7 @@ export function IntakeDemoLink({ children, className = "" }) {
       className={className}
       onClick={() =>
         trackEvent("try_intake_demo", {
-          link_text: "Try the demo",
+          link_text: "Try it yourself",
           page_path: "/workflow-automation",
         })
       }

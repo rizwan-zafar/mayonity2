@@ -13,7 +13,7 @@ export default function SampleInvoicesPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <p className="mb-3 rounded-md bg-amber-100 px-3 py-2 text-sm font-medium text-amber-950">
-        Demo data — fictional suppliers and ABNs for demos only.
+        Sample data: fictional suppliers and ABNs for the working example only.
       </p>
       <h1 className="text-2xl font-semibold">Sample invoices</h1>
       <p className="mt-2 text-sm text-slate-600">

@@ -27,7 +27,7 @@ const TASKS = [
         Files that arrive by email or upload are sorted, the key details are captured, and the right
         person is asked to review them.{" "}
         <Link href="/intake" className="text-accent hover:text-white">
-          See the Invoice Intake demo
+          Try the Invoice Intake working example
         </Link>
         .
       </>
@@ -80,7 +80,7 @@ const FAQS = [
   {
     question: "Can you connect to Xero or MYOB?",
     answer:
-      "It depends on the tool and the task. Our demo exports a CSV that you import yourself. If a live connection is worth it for your task, we'll say so on the call and quote it separately.",
+      "It depends on the tool and the task. The working example exports a CSV that you import yourself. If a live connection is worth it for your task, we'll say so on the call and quote it separately.",
   },
   {
     question: "Who owns the automation?",
@@ -167,22 +167,19 @@ export default function WorkflowAutomationPage() {
         <div className="glass rounded-[1.8rem] p-8 md:p-12">
           <h2 className="display text-4xl md:text-5xl">See a working example</h2>
           <p className="mt-5 max-w-2xl body-copy">
-            Invoice Intake is a small demo we built to show what one automated task looks like. Upload a sample supplier
+            Invoice Intake is a working example of what one automated task looks like. Upload a sample supplier
             invoice. It reads the printed fields, runs Australian GST and ABN checks, flags anything
             that does not add up in plain English, and waits for a person to approve before it exports
             a CSV for Xero or a spreadsheet.
           </p>
           <p className="mt-4 max-w-2xl text-muted">
-            It&apos;s a demo with sample data. It exports a file for you to import and doesn&apos;t sync live
-            with Xero or MYOB.
+            It runs on sample invoices only, so please do not upload real client invoices. It exports a file for you
+            to import and doesn&apos;t sync live with Xero or MYOB.
           </p>
           {/* TODO: Add invoice-intake-demo-review-screen.webp — alt: "Invoice Intake demo review screen showing the extracted supplier and GST total and a flag where the totals do not match" */}
           <IntakeDemoLink className="mt-8 inline-flex rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-accent hover:text-black">
-            Try the demo
+            Try it yourself
           </IntakeDemoLink>
-          <p className="mt-4 text-sm text-muted">
-            Please use the sample invoices. Don&apos;t upload real client documents.
-          </p>
         </div>
       </section>
 

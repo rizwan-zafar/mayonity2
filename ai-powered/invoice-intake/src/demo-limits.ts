@@ -22,7 +22,7 @@ export function clientIp(req: Request): string {
 }
 
 export const DEMO_LIMIT_MESSAGE =
-  "The live AI demo has reached its limit for now. Please try one of the sample invoices instead. They always work.";
+  "The live AI limit for this working example has been reached for now. Please try one of the sample invoices instead. They always work.";
 
 /**
  * Decides whether one more live AI extraction is allowed.

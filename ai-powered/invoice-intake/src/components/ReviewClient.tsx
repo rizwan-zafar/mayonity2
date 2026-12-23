@@ -223,7 +223,7 @@ function ReviewClientForm({
     <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 lg:grid-cols-2">
       <div className="intake-card min-h-[480px] overflow-hidden p-0">
         {invoice.file.isSample ? (
-          <div className="bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Demo data</div>
+          <div className="bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Sample data</div>
         ) : null}
         {status === "extraction_failed" ? (
           <div className="border-b border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">

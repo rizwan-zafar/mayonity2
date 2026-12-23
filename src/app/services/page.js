@@ -45,7 +45,7 @@ export default async function ServicesPage() {
           <h2 className="display text-2xl md:text-3xl">Workflow automation</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted">
             Fixed-price automations for one repetitive task. See how we scope a project and try the
-            Invoice Intake demo.
+            Invoice Intake working example.
           </p>
           <Link href="/workflow-automation" className="mt-4 inline-flex text-sm text-accent">
             Workflow automation for small business →

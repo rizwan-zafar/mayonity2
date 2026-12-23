@@ -14,7 +14,7 @@ export async function ExtractionModeBanner() {
   if (isMockExtraction()) {
     return (
       <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
-        <strong>Demo mode:</strong> PDFs are not read — every upload shows the same sample fields (
+        <strong>Mock mode:</strong> PDFs are not read — every upload shows the same sample fields (
         <code className="text-xs">EXTRACTION_MODE=mock</code>). Set{" "}
         <code className="text-xs">EXTRACTION_MODE=live</code> and a free{" "}
         <code className="text-xs">GEMINI_API_KEY</code> from{" "}
