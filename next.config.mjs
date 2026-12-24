@@ -7,6 +7,8 @@ const nextConfig = {
     BUILD_TIMESTAMP: new Date().toISOString(),
     INTAKE_DATABASE_URL:
       process.env.INTAKE_DATABASE_URL || "file:./ai-powered/invoice-intake/data/intake.db",
+    LEADFLOW_DATABASE_URL:
+      process.env.LEADFLOW_DATABASE_URL || "file:./ai-powered/leadflow/data/leadflow.db",
   },
   turbopack: {
     root: path.dirname(fileURLToPath(import.meta.url)),

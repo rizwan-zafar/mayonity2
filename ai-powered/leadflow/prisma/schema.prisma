@@ -1,0 +1,185 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/generated/client"
+  binaryTargets = ["native", "rhel-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("LEADFLOW_DATABASE_URL")
+}
+
+model Business {
+  id                   String   @id @default(cuid())
+  visitorId            String?  @unique
+  isTemplate           Boolean  @default(false)
+  name                 String
+  timezone             String   @default("Australia/Sydney")
+  status               String   @default("active")
+  contactEmail         String?
+  contactPhone         String?
+  website              String?
+  replyMode            String   @default("approval")
+  followupDelayMinutes Int      @default(2)
+  followupMaxAttempts  Int      @default(2)
+  notifyEmail          String?
+  consentRequired      Boolean  @default(true)
+  retentionDays        Int      @default(30)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  users         User[]
+  leads         Lead[]
+  conversations Conversation[]
+  messages      Message[]
+  knowledge     KnowledgeItem[]
+  followups     Followup[]
+  integrations  Integration[]
+  auditLogs     AuditLog[]
+
+  @@index([isTemplate])
+}
+
+model User {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  email      String
+  name       String
+  role       String   @default("owner")
+  status     String   @default("active")
+  createdAt  DateTime @default(now())
+
+  assignedLeads Lead[]
+
+  @@index([businessId])
+}
+
+model Lead {
+  id               String    @id @default(cuid())
+  businessId       String
+  business         Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name             String
+  email            String
+  phone            String?
+  source           String
+  status           String    @default("new")
+  assignedUserId   String?
+  assignedUser     User?     @relation(fields: [assignedUserId], references: [id])
+  serviceInterest  String?
+  category         String?
+  urgency          String?
+  summary          String?
+  notes            String?
+  optedOut         Boolean   @default(false)
+  automationPaused Boolean   @default(false)
+  lastCustomerAt   DateTime?
+  lastOutboundAt   DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  conversations Conversation[]
+  messages      Message[]
+  followups     Followup[]
+
+  @@index([businessId, status])
+  @@index([businessId, email])
+  @@index([businessId, createdAt])
+}
+
+model Conversation {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  channel    String
+  status     String   @default("open")
+  subject    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  messages Message[]
+
+  @@index([businessId, leadId])
+}
+
+model Message {
+  id                String        @id @default(cuid())
+  businessId        String
+  business          Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  conversationId    String
+  conversation      Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  leadId            String
+  lead              Lead          @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  direction         String
+  channel           String
+  subject           String?
+  content           String
+  providerMessageId String?
+  status            String        @default("received")
+  sentAt            DateTime?
+  createdAt         DateTime      @default(now())
+
+  @@unique([businessId, providerMessageId])
+  @@index([conversationId, createdAt])
+  @@index([leadId, createdAt])
+  @@index([businessId, direction, status])
+}
+
+model KnowledgeItem {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  type       String
+  title      String
+  content    String
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([businessId, type])
+}
+
+model Followup {
+  id            String    @id @default(cuid())
+  businessId    String
+  business      Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  leadId        String
+  lead          Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  scheduledAt   DateTime
+  status        String    @default("scheduled")
+  attemptNumber Int
+  draftContent  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([businessId, status, scheduledAt])
+  @@index([leadId, status])
+}
+
+model Integration {
+  id                  String   @id @default(cuid())
+  businessId          String
+  business            Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  provider            String
+  credentialReference String?
+  status              String   @default("demo")
+  createdAt           DateTime @default(now())
+
+  @@index([businessId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  detail     String?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId, createdAt])
+}

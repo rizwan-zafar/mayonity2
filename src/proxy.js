@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { intakeMiddleware } from "../ai-powered/invoice-intake/middleware";
+import { leadflowMiddleware } from "../ai-powered/leadflow/middleware";
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
@@ -10,6 +11,13 @@ export async function proxy(request) {
       return new NextResponse(null, { status: 404 });
     }
     return intakeMiddleware(request);
+  }
+
+  if (pathname.startsWith("/leadflow") || pathname.startsWith("/api/leadflow")) {
+    if (process.env.LEADFLOW_ENABLED !== "true") {
+      return new NextResponse(null, { status: 404 });
+    }
+    return leadflowMiddleware(request);
   }
 
   const isAdmin = pathname.startsWith("/admin");
@@ -48,5 +56,11 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/intake/:path*", "/api/intake/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/intake/:path*",
+    "/api/intake/:path*",
+    "/leadflow/:path*",
+    "/api/leadflow/:path*",
+  ],
 };

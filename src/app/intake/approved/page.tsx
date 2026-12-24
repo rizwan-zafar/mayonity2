@@ -37,35 +37,44 @@ export default async function ApprovedPage({
     : invoices;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 px-4 py-8">
+    <div className="intake-page max-w-4xl space-y-4">
       <ApprovedFlash justId={sp.just} />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Approved</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="intake-kicker">Ready to export</p>
+          <h1 className="text-3xl font-semibold">Approved</h1>
+        </div>
         <ExportButton label="Export CSV (not yet exported)" />
       </div>
-      <form method="get" className="intake-card flex flex-wrap gap-2 text-sm">
-        <input name="supplier" placeholder="Filter supplier" defaultValue={supplier} className="rounded border px-2 py-1" />
-        <label className="flex items-center gap-1">
+      <form method="get" className="intake-card flex flex-wrap items-center gap-2 text-sm">
+        <input name="supplier" placeholder="Filter supplier" defaultValue={supplier} className="max-w-xs" />
+        <label className="flex items-center gap-2" style={{ color: "var(--intake-muted)" }}>
           <input type="checkbox" name="flagged" value="1" defaultChecked={sp.flagged === "1"} />
           Flagged only
         </label>
-        <button type="submit" className="intake-btn border border-slate-300">
+        <button type="submit" className="intake-btn intake-btn-ghost">
           Filter
         </button>
       </form>
-      <ul className="intake-card divide-y text-sm">
+      <ul className="intake-card text-sm">
         {filtered.map((inv) => (
-          <li key={inv.id} className="flex justify-between py-2">
+          <li key={inv.id} className="intake-queue-item">
             <span>
               {inv.supplierName} · {inv.invoiceNumber} · ${inv.total?.toFixed(2) ?? "—"}
-              {inv.exports.length ? ` · exported ${inv.exports.length}×` : " · not exported"}
+              <span style={{ color: "var(--intake-muted)" }}>
+                {inv.exports.length ? ` · exported ${inv.exports.length}×` : " · not exported"}
+              </span>
             </span>
-            <Link href={`/intake/review/${inv.id}`} className="underline">
+            <Link href={`/intake/review/${inv.id}`} className="intake-btn intake-btn-ghost text-sm">
               Open
             </Link>
           </li>
         ))}
-        {!filtered.length ? <li className="py-2 text-slate-600">No approved invoices yet.</li> : null}
+        {!filtered.length ? (
+          <li className="py-2" style={{ color: "var(--intake-muted)" }}>
+            No approved invoices yet.
+          </li>
+        ) : null}
       </ul>
     </div>
   );

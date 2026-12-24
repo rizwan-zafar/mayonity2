@@ -71,23 +71,23 @@ export function LineItemsEditor({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-medium text-slate-700">
-          Line items <span className="font-normal text-slate-500">({items.length})</span>
+        <span className="text-sm font-medium" style={{ color: "var(--intake-ink)" }}>
+          Line items <span className="font-normal" style={{ color: "var(--intake-muted)" }}>({items.length})</span>
         </span>
-        <button type="button" className="intake-btn border border-slate-300 px-3 py-1 text-xs" onClick={add}>
+        <button type="button" className="intake-btn intake-btn-ghost px-3 py-1 text-xs" onClick={add}>
           + Add row
         </button>
       </div>
-      <div ref={tableRef} className="overflow-x-auto rounded-md border border-slate-300 shadow-sm">
-        <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+      <div ref={tableRef} className="intake-table-wrap">
+        <table className="intake-table min-w-[480px]">
           <thead>
-            <tr className="border-b border-slate-300 bg-slate-100 text-xs uppercase tracking-wide text-slate-600">
-              <th className="w-10 px-2 py-2 font-semibold">#</th>
-              <th className="px-2 py-2 font-semibold">Description</th>
-              <th className="w-16 px-2 py-2 font-semibold">Qty</th>
-              <th className="w-24 px-2 py-2 font-semibold">Unit $</th>
-              <th className="w-24 px-2 py-2 font-semibold">Amount</th>
-              <th className="w-10 px-1 py-2" />
+            <tr>
+              <th className="w-10">#</th>
+              <th>Description</th>
+              <th className="w-16">Qty</th>
+              <th className="w-24">Unit $</th>
+              <th className="w-24">Amount</th>
+              <th className="w-10" />
             </tr>
           </thead>
           <tbody>
@@ -95,55 +95,56 @@ export function LineItemsEditor({
               <tr
                 key={i}
                 data-line-index={i}
-                className={`border-b border-slate-200 last:border-b-0 ${highlightIndex === i ? "intake-line-row-new" : i % 2 === 1 ? "bg-slate-50/80" : "bg-white"}`}
+                className={highlightIndex === i ? "intake-line-row-new" : i % 2 === 1 ? "bg-[#f8f4ed]" : "bg-white"}
               >
-                <td className="px-2 py-1.5 text-center text-xs font-medium text-slate-500">{i + 1}</td>
-                <td className="px-1 py-1">
+                <td className="text-center text-xs font-medium" style={{ color: "var(--intake-muted)" }}>{i + 1}</td>
+                <td>
                   <input
                     data-line-desc=""
-                    className="w-full rounded border border-slate-200 px-2 py-1.5 text-sm"
+                    className="intake-input text-sm"
                     placeholder="Line description"
                     value={row.description ?? ""}
                     onChange={(e) => update(i, { description: e.target.value })}
                   />
                 </td>
-                <td className="px-1 py-1">
+                <td>
                   <input
                     type="number"
                     step="any"
-                    className="w-full rounded border border-slate-200 px-2 py-1.5 text-sm"
+                    className="intake-input text-sm"
                     value={row.quantity ?? ""}
                     onChange={(e) =>
                       update(i, { quantity: e.target.value === "" ? null : Number(e.target.value) })
                     }
                   />
                 </td>
-                <td className="px-1 py-1">
+                <td>
                   <input
                     type="number"
                     step="0.01"
-                    className="w-full rounded border border-slate-200 px-2 py-1.5 text-sm"
+                    className="intake-input text-sm"
                     value={row.unit_price ?? ""}
                     onChange={(e) =>
                       update(i, { unit_price: e.target.value === "" ? null : Number(e.target.value) })
                     }
                   />
                 </td>
-                <td className="px-1 py-1">
+                <td>
                   <input
                     type="number"
                     step="0.01"
-                    className="w-full rounded border border-slate-200 px-2 py-1.5 text-sm tabular-nums"
+                    className="intake-input text-sm tabular-nums"
                     value={row.amount ?? ""}
                     onChange={(e) =>
                       update(i, { amount: e.target.value === "" ? null : Number(e.target.value) })
                     }
                   />
                 </td>
-                <td className="px-1 py-1 text-center">
+                <td className="text-center">
                   <button
                     type="button"
-                    className="rounded px-1.5 text-lg leading-none text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded px-1.5 text-lg leading-none hover:bg-[var(--intake-danger-soft)]"
+                    style={{ color: "var(--intake-muted)" }}
                     onClick={() => remove(i)}
                     aria-label={`Remove row ${i + 1}`}
                     title="Remove row"

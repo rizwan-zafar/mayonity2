@@ -81,6 +81,7 @@ jobs:
             --exclude='./.env' \
             --exclude='./public/uploads' \
             --exclude='./ai-powered/invoice-intake/data' \
+            --exclude='./ai-powered/leadflow/data' \
             --exclude='./sshkey' \
             --exclude='./sshkey.pub' \
             --exclude='./.next/cache' \
@@ -132,7 +133,7 @@ jobs:
             mv "$NEW/$d" "$APP/$d"
           done
           cp -a "$NEW/." "$APP/"
-          mkdir -p "$APP/public/uploads" "$APP/ai-powered/invoice-intake/data"
+          mkdir -p "$APP/public/uploads" "$APP/ai-powered/invoice-intake/data" "$APP/ai-powered/leadflow/data"
 
           # The build runs without a database (SKIP_DB_BUILD=1), so the pages it
           # prerenders hold EMPTY lists (team, portfolio, services...). Drop them so

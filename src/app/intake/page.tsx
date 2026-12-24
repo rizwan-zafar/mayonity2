@@ -22,11 +22,12 @@ export default async function IntakeHomePage({
   });
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+    <div className="intake-page max-w-3xl space-y-6">
       <IntakeFlash onHold={sp.on_hold === "1"} rejected={sp.rejected === "1"} />
-      <section className="space-y-2">
-        <h1 className="text-2xl font-semibold text-[#0f1f3d]">Supplier invoice intake</h1>
-        <p className="text-sm leading-relaxed text-slate-600">
+      <section>
+        <p className="intake-kicker">Supplier invoices</p>
+        <h1 className="text-3xl font-semibold">Invoice intake</h1>
+        <p className="intake-lead">
           Drop a PDF or photo. We read the printed fields, run Australian GST checks, and hold everything for your
           approval before any CSV leaves the system.
         </p>
@@ -36,30 +37,27 @@ export default async function IntakeHomePage({
         <UploadPanel />
       </section>
       <section className="intake-card">
-        <h2 className="mb-3 font-semibold text-[#0f1f3d]">Review queue</h2>
+        <h2 className="mb-3 text-xl font-semibold">Review queue</h2>
         {!queue.length ? (
-          <p className="text-sm text-slate-600">
+          <p className="text-sm" style={{ color: "var(--intake-muted)" }}>
             No invoices waiting. Upload a file or try a sample from{" "}
-            <Link href="/intake/sample-invoices" className="underline">
+            <Link href="/intake/sample-invoices" className="font-medium underline">
               Sample invoices
             </Link>
             .
           </p>
         ) : (
-          <ul className="divide-y text-sm">
+          <ul>
             {queue.map((inv) => (
-              <li key={inv.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <li key={inv.id} className="intake-queue-item">
                 <div className="space-y-1">
-                  <p className="font-medium text-slate-800">
+                  <p className="font-medium" style={{ color: "var(--intake-ink)" }}>
                     {inv.supplierName || "Unknown supplier"}
                     {inv.invoiceNumber ? ` · ${inv.invoiceNumber}` : ""}
                   </p>
                   <StatusBadge status={inv.status} />
                 </div>
-                <Link
-                  href={`/intake/review/${inv.id}`}
-                  className="intake-btn intake-accent text-sm no-underline"
-                >
+                <Link href={`/intake/review/${inv.id}`} className="intake-btn intake-accent text-sm">
                   Review
                 </Link>
               </li>

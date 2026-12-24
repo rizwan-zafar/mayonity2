@@ -39,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # private keys — never commit
 sshkey
@@ -57,6 +58,11 @@ github_deploy.pub
 ai-powered/invoice-intake/data/
 *.tmp*
 ai-powered/invoice-intake/src/generated/
+
+# leadflow sqlite
+ai-powered/leadflow/data/*
+!ai-powered/leadflow/data/.gitkeep
+ai-powered/leadflow/src/generated/
 *.dll.node
 *.dylib.node
 

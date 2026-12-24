@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/intake", label: "Queue" },
@@ -8,20 +11,35 @@ const links = [
   { href: "/intake/sample-invoices", label: "Samples" },
 ];
 
+function isActive(pathname: string, href: string) {
+  if (href === "/intake") {
+    return pathname === "/intake" || pathname.startsWith("/intake/review");
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function IntakeNav() {
+  const pathname = usePathname();
+
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <div>
-          <p className="text-lg font-semibold text-[#0f1f3d]">Invoice Intake</p>
-          <p className="text-xs text-slate-500">by Mayonity</p>
-        </div>
-        <nav className="flex flex-wrap gap-2 text-sm">
+    <header className="intake-topbar">
+      <div className="intake-topbar-inner">
+        <Link href="/intake" className="intake-brand-lockup">
+          <span className="intake-brand-mark" aria-hidden="true">
+            Ii
+          </span>
+          <span>
+            <span className="intake-brand-name">Invoice Intake</span>
+            <span className="intake-brand-sub">Mayonity · Australian GST</span>
+          </span>
+        </Link>
+        <nav className="intake-nav" aria-label="Invoice Intake">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-md px-2 py-1 text-[#0f1f3d] hover:bg-slate-100"
+              className="intake-nav-link"
+              data-active={isActive(pathname, l.href) ? "true" : "false"}
             >
               {l.label}
             </Link>

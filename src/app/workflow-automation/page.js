@@ -35,7 +35,16 @@ const TASKS = [
   },
   {
     title: "Enquiry handling",
-    text: "Website and email enquiries land in one place, get an acknowledgement, and go to the right person.",
+    text: (
+      <>
+        Website and email enquiries land in one place, get an acknowledgement, and go to the right
+        person.{" "}
+        <Link href="/leadflow" className="text-accent hover:text-white">
+          Try the LeadFlow working example
+        </Link>
+        .
+      </>
+    ),
   },
   {
     title: "Monthly reporting",

@@ -32,15 +32,16 @@ export function SettingsForm({ initial }: { initial: Settings }) {
 
   return (
     <form onSubmit={save} className="intake-card mx-auto max-w-lg space-y-3">
-      <h1 className="text-lg font-semibold">Settings</h1>
+      <p className="intake-kicker">Workspace</p>
+      <h1 className="text-2xl font-semibold">Settings</h1>
       <Field label="Default account code" value={form.defaultAccountCode} onChange={(v) => setForm((f) => ({ ...f, defaultAccountCode: v }))} />
       <Field label="Default tax type" value={form.defaultTaxType} onChange={(v) => setForm((f) => ({ ...f, defaultTaxType: v }))} />
       <Field label="GST rate (0.1 = 10%)" value={String(form.gstRate)} onChange={(v) => setForm((f) => ({ ...f, gstRate: Number(v) }))} />
       <Field label="Confidence threshold" value={String(form.confidenceThreshold)} onChange={(v) => setForm((f) => ({ ...f, confidenceThreshold: Number(v) }))} />
-      <label className="block text-sm">
+      <label className="intake-label">
         CSV preset
         <select
-          className="mt-1 w-full rounded border px-2 py-1"
+          className="intake-input mt-1"
           value={form.csvPreset}
           onChange={(e) => setForm((f) => ({ ...f, csvPreset: e.target.value }))}
         >
@@ -61,9 +62,9 @@ export function SettingsForm({ initial }: { initial: Settings }) {
 
 function Field({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
-    <label className="block text-sm">
+    <label className="intake-label">
       {label}
-      <input className="mt-1 w-full rounded border px-2 py-1" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input className="intake-input mt-1" value={value} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
 }

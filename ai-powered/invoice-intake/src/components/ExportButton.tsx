@@ -34,10 +34,10 @@ export function ExportButton({ ids, label }: { ids?: string[]; label: string }) 
       <button type="button" disabled={busy} className="intake-btn intake-accent" onClick={() => run(false)}>
         {busy ? "Exporting…" : label}
       </button>
-      <button type="button" disabled={busy} className="intake-btn border border-slate-300 text-sm" onClick={() => run(true)}>
+      <button type="button" disabled={busy} className="intake-btn intake-btn-ghost text-sm" onClick={() => run(true)}>
         Include already exported
       </button>
-      {error ? <span className="text-sm text-red-600">{error}</span> : null}
+      {error ? <span className="text-sm" style={{ color: "var(--intake-danger)" }}>{error}</span> : null}
     </div>
   );
 }

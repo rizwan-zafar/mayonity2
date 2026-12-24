@@ -6,7 +6,7 @@ import { SettingsForm } from "@ai-powered/invoice-intake/components/SettingsForm
 export default async function SettingsPage() {
   const settings = await getSettings();
   return (
-    <div className="px-4 py-8">
+    <div className="intake-page">
       <SettingsForm initial={settings} />
     </div>
   );

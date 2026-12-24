@@ -1,19 +1,14 @@
-import {
-  activeExtractionLabel,
-  isLiveExtractionConfigured,
-  isMockExtraction,
-} from "../extraction-mode";
+import { isLiveExtractionConfigured, isMockExtraction } from "../extraction-mode";
 import { isIntakeAdmin } from "../admin";
 
 /**
- * Technical details (provider/model, setup hints) are shown to admins and in development only,
- * never to public visitors.
+ * Setup warnings (mock / missing AI keys) for admins and local dev only — no “success” status strip.
  */
 export async function ExtractionModeBanner() {
   if (!(await isIntakeAdmin())) return null;
   if (isMockExtraction()) {
     return (
-      <div className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-950">
+      <div className="intake-admin-banner intake-note rounded-none border-x-0 border-t-0">
         <strong>Mock mode:</strong> PDFs are not read — every upload shows the same sample fields (
         <code className="text-xs">EXTRACTION_MODE=mock</code>). Set{" "}
         <code className="text-xs">EXTRACTION_MODE=live</code> and a free{" "}
@@ -31,7 +26,7 @@ export async function ExtractionModeBanner() {
       process.env.ANTHROPIC_API_KEY?.trim() && process.env.ANTHROPIC_MODEL?.trim(),
     );
     return (
-      <div className="border-b border-red-300 bg-red-50 px-4 py-2 text-center text-sm text-red-950">
+      <div className="intake-admin-banner intake-callout-danger rounded-none border-x-0 border-t-0">
         <strong>AI not configured:</strong> in repo-root <code className="text-xs">.env</code>, set{" "}
         <code className="text-xs">GEMINI_API_KEY=AIza…</code> (from{" "}
         <a className="underline" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
@@ -46,11 +41,6 @@ export async function ExtractionModeBanner() {
       </div>
     );
   }
-  const label = activeExtractionLabel();
-  if (!label) return null;
-  return (
-    <div className="border-b border-slate-200 bg-slate-50 px-4 py-1.5 text-center text-xs text-slate-600">
-      Reading invoices with {label}
-    </div>
-  );
+
+  return null;
 }

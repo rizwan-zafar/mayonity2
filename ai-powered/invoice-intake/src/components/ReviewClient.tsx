@@ -220,19 +220,19 @@ function ReviewClientForm({
   const fileUrl = `/api/intake/files/${invoice.file.id}`;
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 lg:grid-cols-2">
+    <div className="intake-page grid max-w-6xl gap-4 lg:grid-cols-2">
       <div className="intake-card min-h-[480px] overflow-hidden p-0">
         {invoice.file.isSample ? (
-          <div className="bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Sample data</div>
+          <div className="intake-note rounded-none border-x-0 border-t-0 px-3 py-1.5 text-xs font-medium">Sample data</div>
         ) : null}
         {status === "extraction_failed" ? (
-          <div className="border-b border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+          <div className="intake-callout intake-callout-muted rounded-none border-x-0 border-t-0">
             <p className="font-medium">We could not read this file automatically.</p>
             <p className="mt-1 text-xs">
               Enter details yourself, or click <strong>Re-read from PDF</strong> after fixing settings.
             </p>
             {extractionError ? (
-              <p className="mt-2 rounded border border-amber-300 bg-white/60 p-2 text-xs text-amber-900">
+              <p className="mt-2 rounded-md border border-[var(--intake-gold-line)] bg-white/70 p-2 text-xs">
                 {extractionError}
                 {/high demand|busy|try again/i.test(extractionError) ? (
                   <span className="mt-1 block font-medium">This is usually temporary on the free tier.</span>
@@ -250,11 +250,11 @@ function ReviewClientForm({
       </div>
       <div className="intake-card space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-lg font-semibold text-[#0f1f3d]">Review invoice</h1>
+          <h1 className="text-xl font-semibold">Review invoice</h1>
           <StatusBadge status={status} />
         </div>
         {status === "approved" ? (
-          <div className="intake-callout border border-green-300 bg-green-50 text-green-950">
+          <div className="intake-callout intake-callout-success">
             <p className="font-medium">Approved</p>
             <p className="mt-1 text-sm">
               This invoice is in the export list. Download a CSV for Xero/MYOB from the{" "}
@@ -266,7 +266,7 @@ function ReviewClientForm({
           </div>
         ) : null}
         {status === "on_hold" ? (
-          <div className="intake-callout border border-slate-300 bg-slate-50 text-slate-800">
+          <div className="intake-callout intake-callout-muted">
             On hold — it stays in the review queue until you approve or reject.
           </div>
         ) : null}
@@ -296,7 +296,7 @@ function ReviewClientForm({
           />
         </div>
         <LineItemsEditor items={lineItems} onChange={onLineItemsChange} />
-        <p className="text-xs text-slate-500">
+        <p className="text-xs" style={{ color: "var(--intake-muted)" }}>
           Subtotal, GST, and total follow line items (GST {(gstRate * 100).toFixed(0)}%). You can still override
           below.
         </p>
@@ -315,15 +315,15 @@ function ReviewClientForm({
         </div>
         <Field label="Notes" value={form.notes} onChange={(v) => setForm((f) => ({ ...f, notes: v }))} />
         {flags.length ? (
-          <ul className="space-y-1 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm">
+          <ul className="intake-flags space-y-1 text-sm">
             {flags.map((f, i) => (
-              <li key={i} className={f.severity === "error" ? "text-red-800" : "text-amber-900"}>
+              <li key={i} className={f.severity === "error" ? "intake-flag-error" : "intake-flag-warn"}>
                 {f.message}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-green-800">No open checks — still verify against the document.</p>
+          <p className="intake-ok">No open checks — still verify against the document.</p>
         )}
         {openFlags.length ? (
           <label className="flex items-center gap-2 text-sm font-medium">
@@ -333,7 +333,8 @@ function ReviewClientForm({
         ) : null}
         {msg ? (
           <p
-            className={`text-sm ${msg.includes("saved") || msg.includes("complete") ? "font-medium text-green-800" : "text-slate-700"}`}
+            className={`text-sm ${msg.includes("saved") || msg.includes("complete") ? "intake-ok font-medium" : ""}`}
+            style={msg.includes("saved") || msg.includes("complete") ? undefined : { color: "var(--intake-muted)" }}
           >
             {msg}
           </p>
@@ -343,19 +344,19 @@ function ReviewClientForm({
             <button
               type="button"
               disabled={busy}
-              className="intake-btn border border-blue-300 text-blue-900"
+              className="intake-btn intake-btn-ghost"
               onClick={reExtract}
             >
               {reExtracting ? "Reading PDF…" : "Re-read from PDF"}
             </button>
           ) : null}
-          <button type="button" disabled={busy} className="intake-btn border border-slate-300" onClick={save}>
+          <button type="button" disabled={busy} className="intake-btn intake-btn-ghost" onClick={save}>
             {saving ? "Saving…" : "Save changes"}
           </button>
           <button
             type="button"
             disabled={busy || status === "approved"}
-            className="intake-btn intake-accent"
+            className="intake-btn intake-btn-approve"
             onClick={() => void runAction("approve")}
           >
             {actionBusy === "approve" ? "Approving…" : "Approve (A)"}
@@ -363,7 +364,7 @@ function ReviewClientForm({
           <button
             type="button"
             disabled={busy || isFinal}
-            className="intake-btn border border-slate-300"
+            className="intake-btn intake-btn-ghost"
             onClick={() => void runAction("hold")}
           >
             {actionBusy === "hold" ? "Saving…" : "Hold (H)"}
@@ -371,13 +372,13 @@ function ReviewClientForm({
           <button
             type="button"
             disabled={busy || isFinal}
-            className="intake-btn border border-red-300 text-red-700"
+            className="intake-btn intake-btn-danger"
             onClick={() => void runAction("reject")}
           >
             {actionBusy === "reject" ? "Rejecting…" : "Reject"}
           </button>
         </div>
-        <ul className="list-disc space-y-1 pl-4 text-xs text-slate-600">
+        <ul className="list-disc space-y-1 pl-4 text-xs" style={{ color: "var(--intake-muted)" }}>
           <li>
             <strong>Save changes</strong> — store edits only; status stays the same.
           </li>
@@ -412,10 +413,10 @@ function Field({
   placeholder?: string;
 }) {
   return (
-    <label className="block text-sm">
-      <span className="text-slate-700">{label}</span>
+    <label className="intake-label">
+      {label}
       <input
-        className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5"
+        className="intake-input mt-1"
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}

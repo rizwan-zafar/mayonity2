@@ -28,6 +28,9 @@
       ],
       "@ai-powered/invoice-intake/*": [
         "./ai-powered/invoice-intake/src/*"
+      ],
+      "@ai-powered/leadflow/*": [
+        "./ai-powered/leadflow/src/*"
       ]
     }
   },

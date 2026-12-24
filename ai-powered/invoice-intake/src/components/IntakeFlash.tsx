@@ -9,9 +9,7 @@ export function IntakeFlash({
 }) {
   if (!onHold && !rejected) return null;
   return (
-    <div
-      className={`intake-callout mx-auto max-w-3xl px-4 ${rejected ? "border border-red-200 bg-red-50 text-red-950" : "border border-slate-300 bg-white text-slate-800"}`}
-    >
+    <div className={`intake-callout ${rejected ? "intake-callout-danger" : "intake-callout-muted"}`}>
       {onHold ? (
         <p>
           Invoice placed <strong>on hold</strong>. It remains in the{" "}
@@ -21,7 +19,11 @@ export function IntakeFlash({
           .
         </p>
       ) : null}
-      {rejected ? <p>Invoice <strong>rejected</strong> and removed from the queue.</p> : null}
+      {rejected ? (
+        <p>
+          Invoice <strong>rejected</strong> and removed from the queue.
+        </p>
+      ) : null}
     </div>
   );
 }

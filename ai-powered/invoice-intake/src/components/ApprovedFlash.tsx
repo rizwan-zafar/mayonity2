@@ -17,7 +17,7 @@ export async function ApprovedFlash({ justId }: { justId?: string }) {
   });
 
   return (
-    <div className="intake-callout border border-green-300 bg-green-50 text-green-950">
+    <div className="intake-callout intake-callout-success">
       <p className="font-medium">{label} approved</p>
       <p className="mt-1 text-sm">
         Use <strong>Export CSV</strong> below when you are ready to import into Xero/MYOB.

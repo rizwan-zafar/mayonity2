@@ -1,4 +1,4 @@
-import { Source_Sans_3 } from "next/font/google";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { ExtractionModeBanner } from "@ai-powered/invoice-intake/components/ExtractionModeBanner";
 import { IntakeChrome } from "@ai-powered/invoice-intake/components/IntakeChrome";
 import { DemoFooter } from "@ai-powered/invoice-intake/components/DemoFooter";
@@ -9,6 +9,11 @@ const intakeSans = Source_Sans_3({
   variable: "--font-intake",
 });
 
+const intakeDisplay = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-intake-display",
+});
+
 export const metadata = {
   title: "Invoice Intake · Mayonity",
   description: "AI-assisted supplier invoice intake for Australian bookkeepers.",
@@ -17,11 +22,11 @@ export const metadata = {
 
 export default function IntakeLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={intakeSans.variable}>
+    <div className={`${intakeSans.variable} ${intakeDisplay.variable}`}>
       <IntakeChrome>
         <ExtractionModeBanner />
         <IntakeNav />
-        <div className="pb-12">{children}</div>
+        <div className="pb-8">{children}</div>
         <DemoFooter />
       </IntakeChrome>
     </div>

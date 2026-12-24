@@ -32,19 +32,20 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="intake-card mx-auto mt-16 max-w-md space-y-4">
-      <h1 className="text-xl font-semibold text-[#0f1f3d]">Sign in</h1>
-      <p className="text-sm text-slate-600">Shared access for your bookkeeping team.</p>
-      <label className="block text-sm">
+      <p className="intake-kicker">Invoice Intake</p>
+      <h1 className="text-2xl font-semibold">Sign in</h1>
+      <p className="text-sm" style={{ color: "var(--intake-muted)" }}>Shared access for your bookkeeping team.</p>
+      <label className="intake-label">
         Password
         <input
           type="password"
-          className="mt-1 w-full rounded border border-slate-300 px-3 py-2"
+          className="intake-input mt-1"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"
         />
       </label>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm" style={{ color: "var(--intake-danger)" }}>{error}</p> : null}
       <button type="submit" disabled={loading} className="intake-btn intake-accent w-full">
         {loading ? "Signing in…" : "Sign in"}
       </button>
