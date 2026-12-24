@@ -15,6 +15,10 @@ Mayonity is a remote design and development team building custom web application
 - UI/UX: https://mayonity.com/services/ui-ux
 - Data entry: https://mayonity.com/services/data-entry
 - IT consulting: https://mayonity.com/services/it-consulting
+
+Workflow automation: we automate one repetitive task for a small business, typically 2 to 3 weeks. Page: https://mayonity.com/workflow-automation
+Working example (sample invoices only): https://mayonity.com/intake
+
 - Singapore: https://mayonity.com/singapore
 - Malaysia: https://mayonity.com/malaysia
 - Australia: https://mayonity.com/australia

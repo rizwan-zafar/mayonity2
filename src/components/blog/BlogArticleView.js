@@ -4,6 +4,7 @@ import { SiteImage } from "@/components/ui/SiteImage";
 import { COST_GUIDE_SLUGS_WITH_QUOTE_PROMO, QuoteReviewPromo } from "@/components/marketing/QuoteReviewPromo";
 import { WorkflowAutomationBlogPromo } from "@/components/marketing/WorkflowAutomationBlogPromo";
 import { WORKFLOW_AUTOMATION_BLOG_SLUG } from "@/lib/workflow-automation-contact";
+import { COST_GUIDE_SHORT_ANSWER_BY_SLUG } from "@/lib/cost-guide-short-answers";
 
 /**
  * @param {{
@@ -36,6 +37,12 @@ export function BlogArticleView({ post, settings, related, html, toc, isPreview 
           {post.category?.name} · {formatDate(post.publishedAt)} · {minutes} min
         </p>
         <h1 className="display mt-4 max-w-4xl text-[clamp(2.4rem,6vw,5.2rem)]">{post.title}</h1>
+        {COST_GUIDE_SHORT_ANSWER_BY_SLUG[slug] ? (
+          <div className="mt-5 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Short answer</p>
+            <p className="mt-3 body-copy">{COST_GUIDE_SHORT_ANSWER_BY_SLUG[slug]}</p>
+          </div>
+        ) : null}
         <p className="mt-5 max-w-2xl body-copy">{post.excerpt}</p>
         {post.teamMember ? (
           <Link
