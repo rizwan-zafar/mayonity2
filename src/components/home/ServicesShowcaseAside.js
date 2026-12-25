@@ -8,6 +8,7 @@ import {
   PRIMARY_SLUGS,
   displayName,
   displayShort,
+  servicePageHref,
 } from "@/components/home/services-showcase-copy";
 
 export function ServicesShowcaseLayout({ services, children }) {
@@ -63,7 +64,7 @@ function ServicesShowcaseAsidePanel({ services, active }) {
             ))}
           </ul>
         ) : null}
-        <Link href={`/services/${current.slug}`} className="mt-8 inline-flex text-sm text-accent">
+        <Link href={servicePageHref(current.slug)} className="mt-8 inline-flex text-sm text-accent">
           {isPrimary ? `Explore ${displayName(current)}` : `Explore ${current.name}`} →
         </Link>
       </aside>
