@@ -19,7 +19,7 @@ export function Hero() {
           solutions around the way your business works.
         </p>
         <Link href="/workflow-automation" className="mt-6 inline-block text-sm text-accent hover:underline">
-          See the workflow automation page
+          AI workflow automation
         </Link>
         <div className="mt-10 flex flex-wrap gap-3">
           <MagneticButton href="/contact">Discuss Your Project</MagneticButton>
